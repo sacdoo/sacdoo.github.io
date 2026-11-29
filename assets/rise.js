@@ -8,9 +8,9 @@
   const grid=document.getElementById('grid'); if(!grid) return;
   const about=document.querySelector('#about .ab-lead')||document.getElementById('about');
   const MAX=72,      // tilt at the screen edge (deg)
-        CURVE=1.15,  // how quickly tilt builds outside the flat zone
-        FLAT=.14,    // share of the distance to the edge where the centre card stays flat
-        PULL=.65,    // compression strength: visual distance = d/(1+PULL·d) → smooth, always-moving tighter stacking
+        CURVE=.4,    // <1: neighbours of the selected card tilt early and steeply, so they clear it instead of overlapping
+        FLAT=.22,    // share of the distance to the edge where the centre card stays flat
+        PULL=.65,    // compression: visual distance = d/(1+PULL·d²) → gentle next to the selected card, tight stacking toward the edges
         SHRINK=.1;   // slight scale-down at the edges
   const cards=[...grid.querySelectorAll('a.card')], vis=new Set();
 
@@ -20,7 +20,7 @@
   const peekTarget=h=>{ if(!cue) return h*.9; let t=0,e=cue; while(e){ t+=e.offsetTop; e=e.offsetParent; } return t+cue.offsetHeight+10; };   // just below the arrow
   function peekOffset(h,hh,top0){   // px to lift card 1 at scroll 0 so its projected top edge lands just below the Scroll arrow
     const mid=h/2, D=mid+hh/2, cy=top0+hh/2, raw=(cy-mid)/D, x=Math.min(1,Math.abs(raw)), sg=Math.sign(raw)||1;
-    const k=Math.max(0,x-FLAT)/(1-FLAT), ty=sg*(x/(1+PULL*x)-x)*D, a=sg*Math.pow(k,CURVE)*MAX*Math.PI/180, sc=1-SHRINK*k;
+    const k=Math.max(0,x-FLAT)/(1-FLAT), ty=sg*(x/(1+PULL*x*x)-x)*D, a=sg*Math.pow(k,CURVE)*MAX*Math.PI/180, sc=1-SHRINK*k;
     const y=-hh/2*sc, f=900/(900-y*Math.sin(a)), visTop=cy+ty+y*Math.cos(a)*f;
     return Math.max(0,visTop-peekTarget(h));
   }
@@ -41,7 +41,7 @@
       for(let i=0;i<=N;i++){
         const raw=1-2*i/N, x=Math.abs(raw), sg=Math.sign(raw);          // view() cover range: card top at bottom edge → bottom at top edge
         const k=Math.max(0,x-FLAT)/(1-FLAT);
-        const ty=sg*(x/(1+PULL*x)-x)*D, a=sg*Math.pow(k,CURVE)*MAX, sc=1-SHRINK*k;
+        const ty=sg*(x/(1+PULL*x*x)-x)*D, a=sg*Math.pow(k,CURVE)*MAX, sc=1-SHRINK*k;
         const z=k<.001?3:2-Math.round(k*2);
         kf+=`${(i/N*100).toFixed(3)}%{transform:translateY(${ty.toFixed(1)}px) perspective(900px) rotateX(${a.toFixed(2)}deg) scale(${sc.toFixed(3)})}`;
         kz+=`${(i/N*100).toFixed(3)}%{z-index:${z}}`;
@@ -97,7 +97,7 @@
       const k=Math.max(0,Math.abs(u)-FLAT)/(1-FLAT), s=Math.sign(u);
       // smooth, monotonic pull toward the centre: every card keeps moving, slowing gradually toward the edges
       const D=mid+p.hh/2, x=Math.min(1,Math.abs(raw));               // past the edge the offset stays constant (same as the CSS version's fill), so off-screen cards never converge into a pile
-      let ty=Math.sign(raw)*(x/(1+PULL*x)-x)*D;
+      let ty=Math.sign(raw)*(x/(1+PULL*x*x)-x)*D;
       if(i===0){ const t0=pageTop(c), P=peekOffset(h,p.hh,t0), R=Math.max(1,t0-h*.25), q=Math.min(1,scrollY/R); ty-=P*(1-(q*q*(3-2*q))); }   // peek over the hero at the top
       if(pe>0) ty-=pe*h*(.55+.45*Math.max(0,Math.min(1,(p.cy/h))));     // push-up for the About hand-off
       // tilt: from the layout position normally; while being pushed, from where the card actually is on screen
