@@ -132,6 +132,7 @@ window.PROJECTS = [
 },
 {
   slug:'rise-etf', title:'Rise ETF', client:'KB Asset Management KB자산운용', year:'2023',
+  strategy:[{"sec": "Context / Problem", "h": "3위의 시장 지위에도 KB ETF는 고객에게 ‘무색무취’였다", "p": "ETF 고객과 잠재 고객 600명 설문과 4개 그룹 FGI로 고객의 선택 맥락을 살폈습니다. 고객은 ETF 시장을 1군과 그 외 마이너로 나눴고 한번 각인된 브랜드 인식은 좀처럼 바뀌지 않았습니다.", "img": "rise-strategy-p29.svg", "ar": 2.5979}, {"sec": "Strategy & Concept", "h": "IMPACT & IMPRINT: 3군이 아닌 탑티어로 각인되다", "p": "운용사 보증이나 상품성 하나만 강조하는 리뉴얼은 고객을 평면적으로 이해하는 방향이었습니다. 수수료 경쟁이나 모기업 편승 같은 일시적인 방법 대신 적은 자원으로 가장 큰 효과를 내는 ‘브랜드’를 과감하게 바꾸는 전략을 세웠습니다.", "img": "rise-strategy-p30.svg", "ar": 2.5979}, {"sec": "Strategy & Concept", "h": "Future Investment, Proactive ETF: 가장 먼저 미래 가치를 현실화하다", "p": "고객에게 ETF는 지극히 현실적으로 미래를 준비하는 개인연금이었습니다. 미래 가치를 따라가며 현재 시장을 빠르게 반영하는 ETF만의 고유함을 ‘미래의 현행화’로 정의하고 이를 브랜드 비전의 출발점으로 삼았습니다.", "img": "rise-strategy-p31.svg", "ar": 2.5979}, {"sec": "Strategy & Concept", "h": "RISE: 다가오는 내일, 떠오르는 투자", "p": "IMPACT & IMPRINT를 기준으로 100여 개의 네임을 개발하고 세 가지 최종안으로 좁혔습니다. 그중 연금 · 미래 · 상승의 선명성을 모두 담은 RISE를 새 이름으로 정하고 우상향하는 로고와 KB 옐로우로 시각화했습니다.", "img": "rise-strategy-p32.svg", "ar": 2.5979}, {"sec": "Visual Identity", "h": "Rise Tomorrow: 지금의 자산에서 다가오는 내일로", "p": "R과 i를 가르는 하나의 빗각은 지금의 자산에서 다가오는 내일로 떠오르는 상승선입니다. 이 각도는 ‘미래 가치의 안정적 현행화’라는 브랜드 컨셉을 그대로 그리고 R 그래픽에서는 탄탄한 기준선으로 이어져 다양한 ETF를 받칩니다.", "img": "rise-strategy-p33.svg", "ar": 2.5979}],
   bg:'white',
   type:'Rebranding',
   contrib:'Brand Design, Motion Identity, Brand Film',
@@ -167,6 +168,7 @@ window.PROJECTS = [
 },
 {
   slug:'cjone', title:'CJ ONE', client:'CJ OliveNetworks', year:'2023',
+  strategy:[{"sec": "Context / Problem", "h": "12년간 그대로였던 멤버십은 ‘포인트’만으로 관계를 만들 수 없었다", "p": "CJ ONE은 오픈멤버십으로 역할을 넓히는 시점에 12년간 유지된 브랜드의 노후화에 대응해야 했습니다. 포인트는 이미 모든 서비스가 경쟁적으로 쓰는 키워드였고 체리피커형 고객으로는 장기적인 충성도를 만들기 어려웠습니다.", "img": "cjone-strategy-p35.svg", "ar": 2.5979}, {"sec": "Strategy & Concept", "h": "일상 · 데이터 · 문화: CJ ONE이 쌓아온 세 가지 자산", "p": "데스크리서치 · 이해관계자 인터뷰 · 내부 구성원 워크숍에서 공통으로 가장 많이 언급된 키워드를 모았습니다. 생활 전반을 잇는 제휴 접점과 데이터 비즈니스 역량 위에 CJ가 쌓아온 ‘문화’의 가치가 더해진 것이 CJ ONE의 핵심 경쟁력이었습니다.", "img": "cjone-strategy-p36.svg", "ar": 2.5979}, {"sec": "Strategy & Concept", "h": "Daily Serendipity: 원하는 일상을 발견하는 즐거운 경험", "p": "교차적립과 교차사용이라는 실리적 혜택을 넘어 정서적 이익을 원하는 고객의 기대에 맞춰 포지셔닝을 바꿨습니다. CJ ONE은 일상 속 혜택부터 특별한 경험까지 회원의 라이프스타일에 영감을 주는 멤버십을 지향합니다.", "img": "cjone-strategy-p37.svg", "ar": 2.5979}, {"sec": "Strategy & Concept", "h": "Prism: 다채로운 경험을 반짝이는 일상으로", "p": "흩어져 있던 브랜드 요소에 구심점을 세우기 위해 Daily Serendipity를 중심에 두고 로고 · 캐릭터 · 커뮤니케이션을 하나의 흐름으로 설계했습니다. 다채로운 경험을 비추는 프리즘을 메타포로 ‘Everyday Sparkle’을 완성했습니다.", "img": "cjone-strategy-p38.svg", "ar": 2.5979}, {"sec": "Visual Identity", "h": "Prism: 하나의 보석에서 빛을 나누는 프리즘으로", "p": "제휴 브랜드가 하나로 모여 빛난다는 기존 심볼의 의미는 잇고 형태는 16개의 면으로 간결하게 정리했습니다. 프리즘이 빛을 나누듯 일상의 순간은 네 가지 빛으로 갈라지고 면을 가르는 사선은 그래픽 모티프 Prism Core로 확장됩니다.", "img": "cjone-strategy-p39.svg", "ar": 2.5979}],
   bg:'black',
   type:'Rebranding',
   contrib:'Brand Design, Motion Identity',
