@@ -497,3 +497,37 @@ body[data-page="project"][data-bg="white"] .contact .sns{color:var(--ink)}
 
 /* Phones: section labels (Work / About / Contact) at half size */
 @media (max-width:720px){.sec-label,.work-head h2.sec-label,.contact h2.sec-label{font-size:21px}}
+
+
+/* ======================================================================
+   Case pages: Strategy — text toggle under the title, slide-down drawer
+   ====================================================================== */
+.pj-strat-tog{-webkit-appearance:none;appearance:none;justify-self:start;display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:calc(-52px - min(.74vw,12px)) 0 -12px;padding:0;border:0;background:none;color:var(--ink);font:600 15px/1 var(--f-body);letter-spacing:-.01em;cursor:pointer}
+.pj-strat-tog svg{display:block;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.pj-strat-tog[aria-expanded="true"] svg{transform:rotate(180deg)}
+@media (hover:hover){.pj-strat-tog:hover{opacity:.6}}
+.pj-strat-tog:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.pj-strat{margin-inline:calc(-1 * var(--gutter));display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s cubic-bezier(.22,1,.36,1)}
+.pj-strat.on{grid-template-rows:1fr}
+.pj-strat-in{overflow:hidden;min-height:0}
+.pj-strat-panel{--ink:#111318;--muted:#5b6170;color:var(--ink);margin-bottom:40px;background:#faf9f6;opacity:0;transform:translateY(-14px);transition:opacity .45s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+.pj-strat.on .pj-strat-panel{opacity:1;transform:none;transition-delay:.08s}
+.pj-strat-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.pj-strat-track::-webkit-scrollbar{display:none}
+.pj-strat-sl{flex:0 0 100%;scroll-snap-align:start;padding:clamp(28px,3vw,44px) var(--gutter) 4px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;row-gap:8px;align-content:start}
+.pj-strat-sl .sec{grid-column:1/-1;font-size:13px;font-weight:500;letter-spacing:0;color:var(--muted)}
+.pj-strat-sl h3{margin:0;font:700 clamp(18px,1.7vw,24px)/1.3 var(--f-body);letter-spacing:-.02em;max-width:26ch}
+.pj-strat-sl p{margin:0;font-size:15px;line-height:1.7}
+.pj-strat-sl figure{grid-column:1/-1;margin:clamp(18px,2.4vw,32px) calc(-1 * var(--gutter)) 0}
+.pj-strat-sl img{display:block;width:100%;height:auto;mix-blend-mode:multiply}   /* white of the board melts into the cream panel */
+.pj-strat-nav{display:flex;align-items:center;gap:4px;padding:14px calc(var(--gutter) - 12px) 18px var(--gutter)}
+.pj-strat-nav .dots{display:flex;gap:6px;margin-right:auto}
+.pj-strat-nav .dots i{width:22px;height:2px;background:#dddbd5;transition:background .25s,width .25s}
+.pj-strat-nav .dots i.on{background:var(--ink);width:36px}
+.pj-strat-nav button{-webkit-appearance:none;appearance:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:opacity .2s}
+.pj-strat-nav button svg{display:block}
+@media (hover:hover){.pj-strat-nav button:not(:disabled):hover{opacity:.55}}
+.pj-strat-nav button:disabled{color:#c4c7cd;cursor:default}
+.pj-strat-nav button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (max-width:860px){.pj-strat-sl{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.pj-strat,.pj-strat-panel,.pj-strat-tog svg{transition:none}}

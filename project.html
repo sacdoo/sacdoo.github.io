@@ -79,8 +79,15 @@ const owner=p.owner||(p.credits.find(([r])=>/project owner/i.test(r))||[,p.clien
 const contrib=p.contrib||[...new Set(p.credits.filter(([r,n])=>n.split(/,\s*/).includes(ME)).map(([r])=>r.replace(/\b\w/g,c=>c.toUpperCase()).replace(/^Motion Graphic$/,'Motion Graphics')))].join(', ');
 html+=`<div class="wrap">
   <header class="pj-head"><h1><span data-mirror="text">${esc(tc(p.label||p.title.split('\n')[0]))}</span>${!p.label&&p.title.includes('\n')?'\n'+esc(tc(p.title.split('\n').slice(1).join(' '))):''}</h1>
+    ${(p.strategy&&p.strategy.length)?`<button class="pj-strat-tog" type="button" aria-expanded="false" aria-controls="pj-strat">Strategy<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>`:''}
     ${(p.awards&&p.awards.length)?`<div class="pj-awards" aria-label="Awards">${p.awards.map(w=>w.img?`<img src="${w.img}" alt="${esc(w.name)}" title="${esc(w.name)}">`:`<span class="pj-award-txt" title="${esc(w.name+(w.grade?' — '+w.grade:''))}"><b>${esc(w.name)}</b>${w.grade?`<small>${esc(w.grade)}</small>`:''}</span>`).join('')}</div>`:''}
   </header>
+  ${(p.strategy&&p.strategy.length)?`<div class="pj-strat" id="pj-strat"><div class="pj-strat-in" inert><div class="pj-strat-panel" role="region" aria-label="${esc(tc(p.label||p.title))} strategy">
+    <div class="pj-strat-track">${p.strategy.map(s=>`<section class="pj-strat-sl"><div class="sec">${esc(s.sec)}</div><h3>${esc(s.h)}</h3><p>${esc(s.p)}</p><figure><img ${CO} loading="lazy" alt="${esc(s.h)}" src="${LOCAL+s.img}" style="aspect-ratio:${s.ar||'auto'}"></figure></section>`).join('')}</div>
+    <div class="pj-strat-nav"><div class="dots">${p.strategy.map(()=>'<i></i>').join('')}</div>
+      <button type="button" class="prev" aria-label="Previous"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M12.5 4L6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      <button type="button" class="next" aria-label="Next"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M7.5 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
+  </div></div></div>`:''}
   <div class="pj-top">
     <dl class="pj-credits">
       <div><dt>Project Owner</dt><dd>${esc(owner)}</dd></div>
@@ -120,6 +127,21 @@ html+=`<div class="pj-foot">
   </div>
 </div>`;
 document.getElementById('project').innerHTML=html;
+// Strategy: slide-down drawer with a sideways scroller
+const st=document.getElementById('pj-strat');
+if(st){
+  const tog=document.querySelector('.pj-strat-tog'), inn=st.firstElementChild, track=st.querySelector('.pj-strat-track'),
+        dots=[...st.querySelectorAll('.dots i')], prev=st.querySelector('.prev'), nxt=st.querySelector('.next'), n=dots.length;
+  let cur=0;
+  const set=k=>{cur=k;dots.forEach((d,j)=>d.classList.toggle('on',j===k));prev.disabled=k===0;nxt.disabled=k===n-1;};
+  const go=k=>{k=Math.max(0,Math.min(n-1,k));track.scrollTo({left:k*track.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});set(k);};
+  let t; track.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>set(Math.round(track.scrollLeft/track.clientWidth)),60);});
+  prev.onclick=()=>go(cur-1); nxt.onclick=()=>go(cur+1);
+  const open=o=>{st.classList.toggle('on',o);tog.setAttribute('aria-expanded',String(o));inn.inert=!o;if(!o)go(0);};
+  tog.onclick=()=>open(tog.getAttribute('aria-expanded')!=='true');
+  st.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1);}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1);}if(e.key==='Escape'){open(false);tog.focus();}});
+  set(0);
+}
 // scroll handed up from the interactive sketch (touch swipe inside the iframe)
 let flingRaf=0;
 addEventListener('message',e=>{ const d=e.data; if(!d||!d.furryScroll) return; cancelAnimationFrame(flingRaf);

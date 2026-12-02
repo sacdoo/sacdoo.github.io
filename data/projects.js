@@ -19,6 +19,36 @@ window.PROJECTS = [
  "year": "2026",
  "title": "ATHLER",
  "contrib": "Brand Strategy, Visual Identity, Motion Identity",
+ "strategy": [
+  {
+   "sec": "Context / Problem",
+   "h": "성장은 증명됐지만 고객이 따를 ‘브랜드의 기준’은 비어 있었다",
+   "p": "애슬러는 고객 니즈에 집중한 제품 전략으로 빠르게 성장했지만 시장 선점을 위해 시각·언어 체계와 정서적 가치, 큐레이션의 기준을 후순위로 두었습니다. 리뉴얼의 과제는 이미 증명된 강점을 브랜드의 기준으로 날카롭게 만드는 일이었습니다.",
+   "img": "athler-strategy-p18.png",
+   "ar": 2.7346
+  },
+  {
+   "sec": "Strategy & Concept",
+   "h": "Reference Yourself: 흐릿했던 나를 선명한 기준으로",
+   "p": "30대 남성 22명 인터뷰에서 취향·감도·신뢰라는 세 가지 선택 기준을 읽었습니다. 세 인사이트를 하나로 모아 외부의 기준을 따르는 대신 ‘나에게서 시작하는 기준’을 브랜드의 에센스로 정리했습니다.",
+   "img": "athler-strategy-p19.png",
+   "ar": 2.7346
+  },
+  {
+   "sec": "Strategy & Concept",
+   "h": "브랜딩은 Reference를 향하고 제품은 Seeker를 위해 설계하다",
+   "p": "애슬러는 두 개의 페르소나를 함께 설계했습니다. 기준이 되는 사람은 브랜드의 지향점, 취향을 찾고 있는 사람은 성장을 이끌 핵심 고객층입니다. 입점사는 가진 가치를 다시 보이게 만드는 파트너로 정의했습니다.",
+   "img": "athler-strategy-p20.png",
+   "ar": 2.7346
+  },
+  {
+   "sec": "Strategy & Concept",
+   "h": "두 축이 만나는 하나의 기준: Reference를 형태로 옮기다",
+   "p": "심볼은 사용자의 축과 애슬러의 축이 하나의 중심, Reference에서 만나는 구조입니다. 기준에서 좌우로 확장되는 선은 나에게서 시작되는 다양한 선택과 가능성을 뜻합니다.",
+   "img": "athler-strategy-p21.png",
+   "ar": 2.7346
+  }
+ ],
  "credits": [],
  "hero": ["l", "athler-cover.mp4", 100, 1.7778],
  "thumb": ["lv", "athler-cover.mp4", 2],
@@ -169,6 +199,7 @@ window.PROJECTS = [
 },
 {
   slug:'kodex-brand', title:'Kodex ETF', client:'Samsung Asset Management 삼성자산운용', year:'2023',
+  strategy:[{"sec": "Context / Problem", "h": "투자자는 상품이 부족해서가 아니라 확신이 없어서 망설인다", "p": "시장 1위의 신뢰도는 있었지만 2030 세대에게 Kodex는 ‘오래된 상품’일 뿐이었습니다. 투자자들은 단순한 수익률 나열보다 ‘내 자산이 어디로 가고 있는지’ 알려줄 이정표를 원했습니다.", "img": "kodex-strategy-p08.png", "ar": 2.5979}, {"sec": "Strategy & Concept", "h": "Navigation for Money: 투자의 방향을 시각화하다", "p": "사람들은 복잡한 숫자보다 ‘내가 잘 가고 있다’는 감각을 원합니다. 우리는 브랜드를 ‘읽는 정보’가 아닌 직관적으로 ‘따라갈 수 있는 표지판’으로 재정의했습니다.", "img": "kodex-strategy-p09.png", "ar": 2.5979}, {"sec": "Strategy & Concept", "h": "투자를 돕는 존재(WHY)로서 신뢰와 방향성(HOW)을 담아 누구나 따라가고 싶은 길(WHAT)이 되다", "p": "HOW 단계에서 도출된 신뢰·생동감·방향성·친근함을 브랜드가 ‘어떻게 행동하는가’에 대한 기준으로 삼아 이를 일관된 비주얼 시스템으로 구조화했습니다.", "img": "kodex-strategy-p10.png", "ar": 2.5979}, {"sec": "Strategy & Concept", "h": "Symbol Strategy: 성과가 아닌 방향을 설계하다", "p": "투자자는 ‘오르고 있다’는 직관적인 감각과 ‘어디에 있는가’라는 이성적인 확신이 동시에 필요합니다. 우리는 이 두 가지 경험을 하나의 심볼 시스템에 담았습니다.", "img": "kodex-strategy-p11.png", "ar": 2.5979}],
   awards:[{name:'iF Design Award 2024 — Winner, Communication Branding', img:'assets/awards/samseoul-kodex-if.png'}],
   bg:'white',
   type:'Rebranding',
@@ -208,6 +239,7 @@ into Exciting Anticipation.`,
 },
 {
   slug:'zic', title:'SK enmove ZIC', client:'SK Enmove', year:'2023',
+  strategy:[{"sec": "Context / Problem", "h": "내연기관의 1등이 전기차 시대에도 유효할까?", "p": "ZIC는 엔진오일 시장의 절대 강자였지만 다가올 전기차 시대에는 사라질 브랜드로 인식될 위기였습니다. 1등이라는 타이틀이 오히려 확장을 가로막는 ‘성공의 덫’이 된 상황이었습니다.", "img": "zic-strategy-p19.png", "ar": 2.5979}, {"sec": "Strategy & Concept", "h": "From Oil to Fluid: 에너지 흐름의 역할로 브랜드를 재정의하다", "p": "ZIC를 엔진오일 중심의 제품 브랜드에서 벗어나 에너지 효율을 가능하게 하는 ‘플루이드 솔루션’ 브랜드로 역할을 재정의했습니다. 오일이 부품을 보호하는 물질이라면 플루이드는 에너지의 흐름을 설계합니다.", "img": "zic-strategy-p20.png", "ar": 2.5979}, {"sec": "Strategy & Concept", "h": "연결과 순환을 시각화하다", "p": "경직된 심볼에서 로고의 모든 획의 흐름이 끊기지 않고 연결되는 순환 구조(Infinity Loop)를 설계해 지속 가능한 에너지 솔루션의 가치를 담았습니다.", "img": "zic-strategy-p21.png", "ar": 2.5979}, {"sec": "Strategy & Concept", "h": "Visual Language: 흐르는 에너지의 물성을 담다", "p": "그래픽은 장식이 아닌 ‘에너지의 이동 경로’입니다. 멈춰 있지 않고 끊임없이 생성되고 소멸하며 움직이는 라인들을 통해 살아있는 유체(Living Fluid)의 속성을 시각화했습니다.", "img": "zic-strategy-p22.png", "ar": 2.5979}],
   awards:[{name:'Design iT Award 2023 — Silver (Design Leader\'s Choice)', img:'assets/awards/samseoul-zic-it.png'}],
   bg:'black',
   type:'Rebranding',
