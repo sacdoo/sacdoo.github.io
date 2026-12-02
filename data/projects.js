@@ -98,6 +98,7 @@ window.PROJECTS = [
 },
 {
   slug:'kbank2025', title:'Kbank', client:'Kbank', year:'2025',
+  strategy:[{"sec": "Context / Problem", "h": "편리함을 넘어 ‘기분 좋은’ 은행이 되기 위해", "p": "국내 첫 인터넷전문은행으로 출발한 케이뱅크는 1500만 명이 넘는 고객이 쓰는 금융 플랫폼이 되었습니다. 다음 과제는 편리함을 넘어 고객이 금융을 쓰며 느끼는 기분을 브랜드의 언어로 만드는 일이었습니다.", "img": "kbank-strategy-p24.svg", "ar": 2.5979}, {"sec": "Strategy & Concept", "h": "Discovery: 기분 좋은 금융의 순간을 발견하는 렌즈", "p": "케이뱅크가 바라보는 기분 좋은 금융 경험은 편리함과 혜택 그리고 그 안의 즐거움처럼 매일의 순간 속에 있습니다. 이 순간을 케이뱅크만의 시각으로 바라보고 담아내는 ‘렌즈’를 브랜드의 중심 개념으로 세웠습니다.", "img": "kbank-strategy-p25.svg", "ar": 2.5979}, {"sec": "Visual Identity", "h": "Squircle: 사각의 안정감과 원형의 자유로움이 만난 렌즈", "p": "금융 · 기술 · 신뢰의 안정감을 담은 사각과 새로운 가능성과 즐거움을 향한 원의 자유로움이 만나 케이뱅크의 관점이 담긴 렌즈가 됩니다. 원형을 지키는 범위에서만 늘려 쓰고 K 런처에서는 브랜드의 얼굴이 됩니다.", "img": "kbank-strategy-p26.svg", "ar": 2.5979}, {"sec": "Visual Identity", "h": "Frame Finder: 초점을 맞추고 포착하고 하나로 잇다", "p": "렌즈의 형태와 표현 방법에서 착안한 프레임 파인더는 쓰임에 따라 세 단계로 전개됩니다. 하나의 프레임이 핵심에 초점을 맞추고 두 프레임이 대상을 포착하며 여러 프레임이 겹쳐 기분 좋은 경험을 하나로 잇습니다.", "img": "kbank-strategy-p27.svg", "ar": 2.5979}, {"sec": "Visual Identity", "h": "Clear Blue: 케이뱅크 블루에 청량함을 더하다", "p": "케이뱅크를 대표하는 블루에 ‘기분 좋음’과 청량감을 표현하는 밝은 블루를 더했습니다. 대비가 적은 그라데이션 단계로 키비주얼과 앱 화면을 채우고 사진에서도 블루의 색온도를 유지합니다.", "img": "kbank-strategy-p28.svg", "ar": 2.5979}],
   bg:'white',
   type:'Rebranding',
   contrib:'Keyvisual Design, Motion Identity, Brand Film',
