@@ -502,8 +502,10 @@ body[data-page="project"][data-bg="white"] .contact .sns{color:var(--ink)}
 /* ======================================================================
    Case pages: Strategy — text toggle under the title, slide-down drawer
    ====================================================================== */
-.pj-strat-tog{-webkit-appearance:none;appearance:none;justify-self:start;display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:calc(-52px - min(.74vw,12px)) 0 -12px;padding:0;border:0;background:none;color:var(--ink);font:600 15px/1 var(--f-body);letter-spacing:-.01em;cursor:pointer}
-.pj-strat-tog svg{display:block;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.pj-strat-tog{-webkit-appearance:none;appearance:none;justify-self:start;display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:calc(-62px - min(.74vw,12px)) 0 -12px;padding:0;border:0;background:none;color:var(--ink);font:600 clamp(16px,1.35vw,19px)/1 var(--f-body);letter-spacing:-.01em;cursor:pointer}
+.pj-strat-tog svg{display:block;width:.72em;height:.72em;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.pj-strat-tog[aria-expanded="false"] svg path{animation:pj-strat-nudge 3.2s cubic-bezier(.45,0,.25,1) 1.2s infinite}   /* a small drop every few seconds while closed */
+@keyframes pj-strat-nudge{0%,72%,100%{transform:translateY(0)}80%{transform:translateY(2.4px)}88%{transform:translateY(0)}}
 .pj-strat-tog[aria-expanded="true"] svg{transform:rotate(180deg)}
 @media (hover:hover){.pj-strat-tog:hover{opacity:.6}}
 .pj-strat-tog:focus-visible{outline:2px solid currentColor;outline-offset:4px}
@@ -530,4 +532,4 @@ body[data-page="project"][data-bg="white"] .contact .sns{color:var(--ink)}
 .pj-strat-nav button:disabled{color:#c4c7cd;cursor:default}
 .pj-strat-nav button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 @media (max-width:860px){.pj-strat-sl{grid-template-columns:minmax(0,1fr)}}
-@media (prefers-reduced-motion:reduce){.pj-strat,.pj-strat-panel,.pj-strat-tog svg{transition:none}}
+@media (prefers-reduced-motion:reduce){.pj-strat,.pj-strat-panel,.pj-strat-tog svg{transition:none}.pj-strat-tog svg path{animation:none!important}}
