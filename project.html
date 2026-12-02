@@ -79,15 +79,8 @@ const owner=p.owner||(p.credits.find(([r])=>/project owner/i.test(r))||[,p.clien
 const contrib=p.contrib||[...new Set(p.credits.filter(([r,n])=>n.split(/,\s*/).includes(ME)).map(([r])=>r.replace(/\b\w/g,c=>c.toUpperCase()).replace(/^Motion Graphic$/,'Motion Graphics')))].join(', ');
 html+=`<div class="wrap">
   <header class="pj-head"><h1><span data-mirror="text">${esc(tc(p.label||p.title.split('\n')[0]))}</span>${!p.label&&p.title.includes('\n')?'\n'+esc(tc(p.title.split('\n').slice(1).join(' '))):''}</h1>
-    ${(p.strategy&&p.strategy.length)?`<button class="pj-strat-tog" type="button" aria-expanded="false" aria-controls="pj-strat">Strategy<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>`:''}
     ${(p.awards&&p.awards.length)?`<div class="pj-awards" aria-label="Awards">${p.awards.map(w=>w.img?`<img src="${w.img}" alt="${esc(w.name)}" title="${esc(w.name)}">`:`<span class="pj-award-txt" title="${esc(w.name+(w.grade?' — '+w.grade:''))}"><b>${esc(w.name)}</b>${w.grade?`<small>${esc(w.grade)}</small>`:''}</span>`).join('')}</div>`:''}
   </header>
-  ${(p.strategy&&p.strategy.length)?`<div class="pj-strat" id="pj-strat"><div class="pj-strat-in" inert><div class="pj-strat-panel" role="region" aria-label="${esc(tc(p.label||p.title))} strategy">
-    <div class="pj-strat-track">${p.strategy.map(s=>`<section class="pj-strat-sl"><div class="sec">${esc(s.sec)}</div><h3>${esc(s.h)}</h3><p>${esc(s.p)}</p><figure><img ${CO} loading="lazy" alt="${esc(s.h)}" src="${LOCAL+s.img}" style="aspect-ratio:${s.ar||'auto'}"></figure></section>`).join('')}</div>
-    <div class="pj-strat-nav"><div class="dots">${p.strategy.map(()=>'<i></i>').join('')}</div>
-      <button type="button" class="prev" aria-label="Previous"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M12.5 4L6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
-      <button type="button" class="next" aria-label="Next"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M7.5 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
-  </div></div></div>`:''}
   <div class="pj-top">
     <dl class="pj-credits">
       <div><dt>Project Owner</dt><dd>${esc(owner)}</dd></div>
@@ -95,6 +88,15 @@ html+=`<div class="wrap">
       <div class="pj-contrib"><dt>Contributions</dt><dd>${contrib.split(/,\s*/).map(c=>`<span class="nowrap">${esc(c)}</span>`).join('<br>')}</dd></div>
     </dl>
 `;
+// Strategy toggle sits under the intro copy (left edge of the intro column); its drawer opens below the credits/intro block
+const STRAT_TOG=(p.strategy&&p.strategy.length)?`<button class="pj-strat-tog" type="button" aria-expanded="false" aria-controls="pj-strat">Strategy<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>`:'';
+const STRAT_BOX=(p.strategy&&p.strategy.length)?`<div class="pj-strat" id="pj-strat"><div class="pj-strat-in" inert><div class="pj-strat-panel" role="region" aria-label="${esc(tc(p.label||p.title))} strategy">
+    <div class="pj-strat-track">${p.strategy.map(s=>`<section class="pj-strat-sl"><div class="sec">${esc(s.sec)}</div><h3>${esc(s.h)}</h3><p>${esc(s.p)}</p><figure><img ${CO} loading="lazy" alt="${esc(s.h)}" src="${LOCAL+s.img}" style="aspect-ratio:${s.ar||'auto'}"></figure></section>`).join('')}</div>
+    <div class="pj-strat-nav"><div class="dots">${p.strategy.map(()=>'<i></i>').join('')}</div>
+      <button type="button" class="prev" aria-label="Previous"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M12.5 4L6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      <button type="button" class="next" aria-label="Next"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M7.5 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
+  </div></div></div>`:'';
+let stratPlaced=false; const placeStrat=()=>{ if(!stratPlaced){ html+=STRAT_BOX; stratPlaced=true; } };
 // body: first text = headline, second text = intro; after that short text = subheading, long = paragraph
 const BH=IS_BH&&!p.layoutIntro;
 let texts=BH?2:0, sub=null, row=[];
@@ -106,7 +108,7 @@ for(const b of p.body){
   if(typeof b==='string'){
     texts++;
     if(texts===1){ html+=`<h2>${esc(b)}</h2>`; continue; }
-    if(texts===2){ html+=`<div class="pj-text">${esc(b)}</div></section>`; introOpen=false; closeTop(); continue; }
+    if(texts===2){ html+=`<div class="pj-text">${esc(b)}</div>${STRAT_TOG}</section>`; introOpen=false; closeTop(); placeStrat(); continue; }
     flush();
     if(BH){ closeSub(); sub=b.length<80?{h:b}:{p:b}; closeSub(); continue; }
     if(b.length<80){ closeSub(); sub={h:b}; } else { if(!sub) sub={}; sub.p=(sub.p?sub.p+'\n\n':'')+b; }
@@ -120,6 +122,7 @@ for(const b of p.body){
 }
 if(introOpen) html+='</section>';
 closeTop();
+placeStrat();
 closeSub(); flush();
 html+=`<div class="pj-foot">
     <span></span>
