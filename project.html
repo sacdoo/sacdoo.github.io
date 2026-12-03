@@ -140,7 +140,20 @@ if(st){
   const go=k=>{k=Math.max(0,Math.min(n-1,k));track.scrollTo({left:k*track.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});set(k);};
   let t; track.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>set(Math.round(track.scrollLeft/track.clientWidth)),60);});
   prev.onclick=()=>go(cur-1); nxt.onclick=()=>go(cur+1);
-  const open=o=>{st.classList.toggle('on',o);tog.setAttribute('aria-expanded',String(o));inn.inert=!o;if(!o)go(0);};
+  // on open, glide the page so the panel lands in the middle of the screen while the drawer unfolds
+  let glide=0;
+  const centre=()=>{
+    cancelAnimationFrame(glide);
+    const pnl=st.querySelector('.pj-strat-panel'), h=pnl.offsetHeight, vh=innerHeight;
+    const top=st.getBoundingClientRect().top+scrollY+parseFloat(getComputedStyle(pnl).marginTop||0);
+    const goal=h<=vh-48?top+h/2-vh/2:top-24, from=scrollY;
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){scrollTo(0,goal);return;}
+    const t0=performance.now(), D=900, ease=x=>1-Math.pow(1-x,3);
+    const step=now=>{const k=Math.min(1,(now-t0)/D);scrollTo(0,from+(goal-from)*ease(k));if(k<1)glide=requestAnimationFrame(step);};
+    glide=requestAnimationFrame(step);
+  };
+  ['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,()=>cancelAnimationFrame(glide),{passive:true}));
+  const open=o=>{st.classList.toggle('on',o);tog.setAttribute('aria-expanded',String(o));inn.inert=!o;if(!o)go(0);else centre();};
   tog.onclick=()=>open(tog.getAttribute('aria-expanded')!=='true');
   st.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1);}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1);}if(e.key==='Escape'){open(false);tog.focus();}});
   // vertical wheel over the panel pages through the boards; past the first / last board the page scrolls as usual
