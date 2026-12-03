@@ -30,7 +30,7 @@ window.PROJECTS = [
   {
    "sec": "Strategy & Concept",
    "h": "Reference Yourself: 흐릿했던 나를 선명한 기준으로",
-   "p": "30대 남성 22명 인터뷰에서 취향 · 감도 · 신뢰라는 세 가지 선택 기준을 읽었습니다. 세 인사이트를 하나로 모아 외부의 기준을 따르는 대신 ‘나에게서 시작하는 기준’을 브랜드의 에센스로 정리했습니다.",
+   "p": "타깃 고객 인터뷰에서 취향 · 감도 · 신뢰라는 세 가지 선택 기준을 읽었습니다. 세 인사이트를 하나로 모아 외부의 기준을 따르는 대신 ‘나에게서 시작하는 기준’을 브랜드의 에센스로 정리했습니다.",
    "img": "athler-strategy-p19.svg",
    "ar": 2.5979
   },
@@ -133,7 +133,7 @@ window.PROJECTS = [
 },
 {
   slug:'rise-etf', title:'Rise ETF', client:'KB Asset Management KB자산운용', year:'2023',
-  strategy:[{"sec": "Context / Problem", "h": "3위의 시장 지위에도 KB ETF는 고객에게 ‘무색무취’였다", "p": "ETF 고객과 잠재 고객 600명 설문과 4개 그룹 FGI로 고객의 선택 맥락을 살폈습니다. 고객은 ETF 시장을 1군과 그 외 마이너로 나눴고 한번 각인된 브랜드 인식은 좀처럼 바뀌지 않았습니다.", "img": "rise-strategy-p29.svg", "ar": 2.5979}, {"sec": "Strategy & Concept", "h": "IMPACT & IMPRINT: 3군이 아닌 탑티어로 각인되다", "p": "운용사 보증이나 상품성 하나만 강조하는 리뉴얼은 고객을 평면적으로 이해하는 방향이었습니다. 수수료 경쟁이나 모기업 편승 같은 일시적인 방법 대신 적은 자원으로 가장 큰 효과를 내는 ‘브랜드’를 과감하게 바꾸는 전략을 세웠습니다.", "img": "rise-strategy-p30.svg", "ar": 2.5979}, {"sec": "Strategy & Concept", "h": "Future Investment, Proactive ETF: 가장 먼저 미래 가치를 현실화하다", "p": "고객에게 ETF는 지극히 현실적으로 미래를 준비하는 개인연금이었습니다. 미래 가치를 따라가며 현재 시장을 빠르게 반영하는 ETF만의 고유함을 ‘미래의 현행화’로 정의하고 이를 브랜드 비전의 출발점으로 삼았습니다.", "img": "rise-strategy-p31.svg", "ar": 2.5979}, {"sec": "Strategy & Concept", "h": "RISE: 다가오는 내일, 떠오르는 투자", "p": "IMPACT & IMPRINT를 기준으로 100여 개의 네임을 개발하고 세 가지 최종안으로 좁혔습니다. 그중 연금 · 미래 · 상승의 선명성을 모두 담은 RISE를 새 이름으로 정하고 우상향하는 로고와 KB 옐로우로 시각화했습니다.", "img": "rise-strategy-p32.svg", "ar": 2.5979}, {"sec": "Visual Identity", "h": "Rise Tomorrow: 지금의 자산에서 다가오는 내일로", "p": "R과 i를 가르는 하나의 빗각은 지금의 자산에서 다가오는 내일로 떠오르는 상승선입니다. 이 각도는 ‘미래 가치의 안정적 현행화’라는 브랜드 컨셉을 그대로 그리고 R 그래픽에서는 탄탄한 기준선으로 이어져 다양한 ETF를 받칩니다.", "img": "rise-strategy-p33.svg", "ar": 2.5979}],
+  strategy:[{"sec": "Context / Problem", "h": "3위의 시장 지위에도 KB ETF는 고객에게 ‘무색무취’였다", "p": "ETF 고객과 잠재 고객 대상 설문과 FGI로 고객의 선택 맥락을 살폈습니다. 고객은 ETF 시장을 1군과 그 외 마이너로 나눴고 한번 각인된 브랜드 인식은 좀처럼 바뀌지 않았습니다.", "img": "rise-strategy-p29.svg", "ar": 2.5979}, {"sec": "Strategy & Concept", "h": "IMPACT & IMPRINT: 3군이 아닌 탑티어로 각인되다", "p": "운용사 보증이나 상품성 하나만 강조하는 리뉴얼은 고객을 평면적으로 이해하는 방향이었습니다. 수수료 경쟁이나 모기업 편승 같은 일시적인 방법 대신 적은 자원으로 가장 큰 효과를 내는 ‘브랜드’를 과감하게 바꾸는 전략을 세웠습니다.", "img": "rise-strategy-p30.svg", "ar": 2.5979}, {"sec": "Strategy & Concept", "h": "Future Investment, Proactive ETF: 가장 먼저 미래 가치를 현실화하다", "p": "고객에게 ETF는 지극히 현실적으로 미래를 준비하는 개인연금이었습니다. 미래 가치를 따라가며 현재 시장을 빠르게 반영하는 ETF만의 고유함을 ‘미래의 현행화’로 정의하고 이를 브랜드 비전의 출발점으로 삼았습니다.", "img": "rise-strategy-p31.svg", "ar": 2.5979}, {"sec": "Strategy & Concept", "h": "RISE: 다가오는 내일, 떠오르는 투자", "p": "IMPACT & IMPRINT를 기준으로 100여 개의 네임을 개발하고 세 가지 최종안으로 좁혔습니다. 그중 연금 · 미래 · 상승의 선명성을 모두 담은 RISE를 새 이름으로 정하고 우상향하는 로고와 KB 옐로우로 시각화했습니다.", "img": "rise-strategy-p32.svg", "ar": 2.5979}, {"sec": "Visual Identity", "h": "Rise Tomorrow: 지금의 자산에서 다가오는 내일로", "p": "R과 i를 가르는 하나의 빗각은 지금의 자산에서 다가오는 내일로 떠오르는 상승선입니다. 이 각도는 ‘미래 가치의 안정적 현행화’라는 브랜드 컨셉을 그대로 그리고 R 그래픽에서는 탄탄한 기준선으로 이어져 다양한 ETF를 받칩니다.", "img": "rise-strategy-p33.svg", "ar": 2.5979}],
   bg:'white',
   type:'Rebranding',
   contrib:'Brand Design, Motion Identity, Brand Film',
