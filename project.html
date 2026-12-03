@@ -130,6 +130,20 @@ html+=`<div class="pj-foot">
   </div>
 </div>`;
 document.getElementById('project').innerHTML=html;
+// optical left alignment for the big project name: pull the first letter back by its side bearing
+// (measured from the real glyph, in em so it scales with the clamp()ed font size)
+(function(){
+  const h=document.querySelector('.pj-head h1'); if(!h) return;
+  const fix=()=>{
+    const cs=getComputedStyle(h), fs=parseFloat(cs.fontSize), ch=(h.textContent.trim()[0]||'');
+    if(!ch||!fs) return;
+    const c=document.createElement('canvas').getContext('2d');
+    c.font=`${cs.fontStyle} ${cs.fontWeight} ${fs}px ${cs.fontFamily}`;
+    const bear=-c.measureText(ch).actualBoundingBoxLeft;   // > 0: empty space before the ink
+    h.style.marginLeft=bear>0&&bear<fs*.2 ? (-bear/fs).toFixed(4)+'em' : '';
+  };
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(fix);
+})();
 // Strategy: slide-down drawer with a sideways scroller
 const st=document.getElementById('pj-strat');
 if(st){
