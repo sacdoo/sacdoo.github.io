@@ -507,7 +507,8 @@ body[data-page="project"][data-bg="white"] .contact .sns{color:var(--ink)}
 @keyframes pj-strat-nudge{0%,72%,100%{transform:translateY(0)}80%{transform:translateY(2.4px)}88%{transform:translateY(0)}}
 .pj-strat-tog[aria-expanded="true"] svg{transform:rotate(180deg)}
 @media (hover:hover){.pj-strat-tog:hover{opacity:.6}}
-.pj-strat-tog:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.pj-strat-tog:focus,.pj-strat-tog:focus-visible{outline:none}
+html.kbd .pj-strat-tog:focus-visible{outline:2px solid currentColor;outline-offset:4px}   /* ring only while moving with Tab */
 .pj-strat{margin-inline:calc(-1 * var(--gutter));display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s cubic-bezier(.22,1,.36,1)}
 .pj-strat.on{grid-template-rows:1fr}
 .pj-strat-in{overflow:hidden;min-height:0}
@@ -529,6 +530,7 @@ body[data-page="project"][data-bg="white"] .contact .sns{color:var(--ink)}
 .pj-strat-nav button svg{display:block}
 @media (hover:hover){.pj-strat-nav button:not(:disabled):hover{opacity:.55}}
 .pj-strat-nav button:disabled{color:#c4c7cd;cursor:default}
-.pj-strat-nav button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.pj-strat-nav button:focus,.pj-strat-nav button:focus-visible{outline:none}
+html.kbd .pj-strat-nav button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 @media (max-width:860px){.pj-strat-sl{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.pj-strat,.pj-strat-panel,.pj-strat-tog svg{transition:none}.pj-strat-tog svg path{animation:none!important}}

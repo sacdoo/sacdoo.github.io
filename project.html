@@ -155,18 +155,43 @@ if(st){
   ['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,()=>cancelAnimationFrame(glide),{passive:true}));
   const open=o=>{st.classList.toggle('on',o);tog.setAttribute('aria-expanded',String(o));inn.inert=!o;if(!o)go(0);else centre();};
   tog.onclick=()=>open(tog.getAttribute('aria-expanded')!=='true');
+  // focus ring only for Tab navigation; a mouse / trackpad click never leaves a box behind
+  addEventListener('keydown',e=>{if(e.key==='Tab')document.documentElement.classList.add('kbd');});
+  addEventListener('pointerdown',()=>document.documentElement.classList.remove('kbd'),{passive:true});
+  [tog,prev,nxt].forEach(b=>b.addEventListener('click',e=>{if(e.detail>0)b.blur();}));
   st.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1);}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1);}if(e.key==='Escape'){open(false);tog.focus();}});
-  // vertical wheel over the panel pages through the boards; past the first / last board the page scrolls as usual
-  const panel=st.querySelector('.pj-strat-panel'); let locked=false, lockUntil=0, quiet=0, acc=0;
-  const release=()=>{clearTimeout(quiet);quiet=setTimeout(function f(){const w=lockUntil-performance.now();if(w>0){quiet=setTimeout(f,w);return;}locked=false;acc=0;},200);};
+  // vertical wheel pages through the boards only while the panel sits in the middle of the screen;
+  // anywhere else, and past the first / last board, the page scrolls as usual
+  const panel=st.querySelector('.pj-strat-panel');
+  let locked=false, lockAt=0, lastT=0, lastAbs=0, acc=0, gestCentred=false;
+  const centred=()=>{const r=panel.getBoundingClientRect(), vh=innerHeight;
+    return r.height<=vh ? Math.abs((r.top+r.bottom)/2-vh/2)<=Math.max(40,vh*.06) : (r.top<=vh*.12&&r.bottom>=vh*.88);};
   panel.addEventListener('wheel',e=>{
-    if(!st.classList.contains('on')||Math.abs(e.deltaX)>=Math.abs(e.deltaY)) return;
-    if(locked){e.preventDefault();release();return;}
+    const now=performance.now(), gap=now-lastT, abs=Math.abs(e.deltaY); lastT=now;
+    if(gap>160) gestCentred=centred();   // a swipe that starts elsewhere keeps scrolling the page, it is never caught halfway
+    if(!st.classList.contains('on')||Math.abs(e.deltaX)>=abs) {lastAbs=abs; return;}
+    // a flip holds the wheel until that swipe is over: a pause or a fresh harder push, 2s at most (never endless)
+    if(locked){
+      const fresh=gap>160||(now-lockAt>350&&abs>lastAbs*1.6&&abs>8), cap=now-lockAt>2000;
+      lastAbs=abs;
+      if(!fresh&&!cap){e.preventDefault();return;}
+      locked=false; acc=0; if(!fresh) gestCentred=false;   // swipe outlived the cap: hand the rest back to the page
+    }
+    lastAbs=abs;
+    if(gap>160) acc=0;
     const dir=e.deltaY>0?1:-1;
-    if((dir>0&&cur===n-1)||(dir<0&&cur===0)){acc=0;return;}
+    if(!gestCentred||!centred()||(dir>0&&cur===n-1)||(dir<0&&cur===0)){acc=0;return;}
     e.preventDefault(); acc+=e.deltaY;
-    if(Math.abs(acc)>=24){go(cur+dir);locked=true;lockUntil=performance.now()+650;acc=0;release();}
+    if(Math.abs(acc)>=30){go(cur+dir);locked=true;lockAt=now;acc=0;}
   },{passive:false});
+  // when the page comes to rest with the open panel close to the middle, ease it the rest of the way
+  let idle=0;
+  addEventListener('scroll',()=>{clearTimeout(idle);idle=setTimeout(()=>{
+    if(!st.classList.contains('on')||locked) return;
+    const r=panel.getBoundingClientRect(), vh=innerHeight;
+    if(r.height>vh||centred()) return;
+    if(Math.abs((r.top+r.bottom)/2-vh/2)<=vh*.2) centre();
+  },220);},{passive:true});
   set(0);
 }
 // scroll handed up from the interactive sketch (touch swipe inside the iframe)
