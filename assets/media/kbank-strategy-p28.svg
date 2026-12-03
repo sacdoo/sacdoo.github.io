@@ -923,13 +923,13 @@
 		c0-0.99-0.54-1.58-1.44-1.58c-0.93,0-1.61,0.62-1.61,1.73V362.45z"/>
 	<path d="M1046.47,353.95h1.01v4.95h0.12l2.76-2.82h1.25l-2.68,2.72l2.88,3.65h-1.28l-2.36-3l-0.68,0.63v2.37h-1.01V353.95z"/>
 </g>
-<linearGradient id="SVGID_00000072980448957587123130000006693227935396628129_" gradientUnits="userSpaceOnUse" x1="1178.8199" y1="186.5" x2="1377.8199" y2="186.5">
+<linearGradient id="SVGID_00000057132678002108492440000004122488087432990101_" gradientUnits="userSpaceOnUse" x1="1178.8199" y1="186.5" x2="1377.8199" y2="186.5">
 	<stop  offset="0" style="stop-color:#A8E9FF"/>
 	<stop  offset="0.3333" style="stop-color:#00BFFF"/>
 	<stop  offset="0.6667" style="stop-color:#004FDF"/>
 	<stop  offset="1" style="stop-color:#0114A7"/>
 </linearGradient>
-<rect x="1178.82" y="96.5" style="fill:url(#SVGID_00000072980448957587123130000006693227935396628129_);" width="199" height="180"/>
+<rect x="1178.82" y="96.5" style="fill:url(#SVGID_00000057132678002108492440000004122488087432990101_);" width="199" height="180"/>
 <rect x="1178.82" y="290.5" style="fill:#A8E9FF;" width="47.5" height="30"/>
 <rect x="1229.32" y="290.5" style="fill:#00BFFF;" width="47.5" height="30"/>
 <rect x="1279.82" y="290.5" style="fill:#004FDF;" width="47.5" height="30"/>
@@ -1019,14 +1019,14 @@
 		c0-0.99-0.54-1.58-1.44-1.58c-0.93,0-1.61,0.62-1.61,1.73V362.45z"/>
 	<path d="M1314.03,353.95h1.01v4.95h0.12l2.76-2.82h1.25l-2.68,2.72l2.88,3.65h-1.28l-2.36-3l-0.68,0.63v2.37h-1.01V353.95z"/>
 </g>
-<linearGradient id="SVGID_00000069367206284053543090000012422041069059786653_" gradientUnits="userSpaceOnUse" x1="1407.5341" y1="186.5" x2="1606.5341" y2="186.5">
+<linearGradient id="SVGID_00000042712032275482256840000014328725505991306428_" gradientUnits="userSpaceOnUse" x1="1407.5341" y1="186.5" x2="1606.5341" y2="186.5">
 	<stop  offset="0" style="stop-color:#A8E9FF"/>
 	<stop  offset="0.25" style="stop-color:#46DAFF"/>
 	<stop  offset="0.5" style="stop-color:#00A0FF"/>
 	<stop  offset="0.75" style="stop-color:#004FDF"/>
 	<stop  offset="1" style="stop-color:#0114A7"/>
 </linearGradient>
-<rect x="1407.53" y="96.5" style="fill:url(#SVGID_00000069367206284053543090000012422041069059786653_);" width="199" height="180"/>
+<rect x="1407.53" y="96.5" style="fill:url(#SVGID_00000042712032275482256840000014328725505991306428_);" width="199" height="180"/>
 <rect x="1407.53" y="290.5" style="fill:#A8E9FF;" width="37.4" height="30"/>
 <rect x="1447.93" y="290.5" style="fill:#46DAFF;" width="37.4" height="30"/>
 <rect x="1488.33" y="290.5" style="fill:#00A0FF;" width="37.4" height="30"/>
