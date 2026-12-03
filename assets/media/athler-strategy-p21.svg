@@ -394,10 +394,10 @@
 		<defs>
 			<rect id="SVGID_1_" x="35.25" y="59.19" width="1114" height="626.62"/>
 		</defs>
-		<clipPath id="SVGID_00000049186194321526740040000007702279144044642444_">
+		<clipPath id="SVGID_00000170959967640818893140000014131690319234885794_">
 			<use xlink:href="#SVGID_1_"  style="overflow:visible;"/>
 		</clipPath>
-		<g style="clip-path:url(#SVGID_00000049186194321526740040000007702279144044642444_);">
+		<g style="clip-path:url(#SVGID_00000170959967640818893140000014131690319234885794_);">
 			<g style="opacity:0.1;">
 				<g id="_x3C_Radial_Repeat_x3E__00000145038498884241816620000016787988709237573275_">
 					<path d="M763.92,330.38l-118.73,43.91c-6.96,2.57-7.21,10.08-0.43,13.1l76.91,34.3c2.28,1.02,3.75,3.28,3.75,5.78v10.9
@@ -709,18 +709,18 @@
 		</g>
 	</g>
 	
-		<linearGradient id="SVGID_00000078032216280728894670000005447362128011547042_" gradientUnits="userSpaceOnUse" x1="437.9622" y1="-4929.7588" x2="494.8482" y2="-4929.7588" gradientTransform="matrix(0 1 -1 0 -4337.3188 -378.7739)">
+		<linearGradient id="SVGID_00000127011316357985172830000005489583805234891150_" gradientUnits="userSpaceOnUse" x1="437.9622" y1="-4929.7588" x2="494.8482" y2="-4929.7588" gradientTransform="matrix(0 1 -1 0 -4337.3188 -378.7739)">
 		<stop  offset="0" style="stop-color:#F2F2F2"/>
 		<stop  offset="1" style="stop-color:#F2F2F2;stop-opacity:0"/>
 	</linearGradient>
-	<polygon style="fill:url(#SVGID_00000078032216280728894670000005447362128011547042_);" points="35.63,116.07 35.63,59.19 
+	<polygon style="fill:url(#SVGID_00000127011316357985172830000005489583805234891150_);" points="35.63,116.07 35.63,59.19 
 		1149.25,59.19 1149.25,116.07 	"/>
 	
-		<linearGradient id="SVGID_00000178890686556569294530000014317310529434547085_" gradientUnits="userSpaceOnUse" x1="-3717.8708" y1="-4929.7588" x2="-3660.9849" y2="-4929.7588" gradientTransform="matrix(0 -1 -1 0 -4337.3188 -3032.0576)">
+		<linearGradient id="SVGID_00000044167416054436041860000007096529234324047022_" gradientUnits="userSpaceOnUse" x1="-3717.8708" y1="-4929.7588" x2="-3660.9849" y2="-4929.7588" gradientTransform="matrix(0 -1 -1 0 -4337.3188 -3032.0576)">
 		<stop  offset="0" style="stop-color:#F2F2F2"/>
 		<stop  offset="1" style="stop-color:#F2F2F2;stop-opacity:0"/>
 	</linearGradient>
-	<polygon style="fill:url(#SVGID_00000178890686556569294530000014317310529434547085_);" points="35.63,628.93 35.63,685.81 
+	<polygon style="fill:url(#SVGID_00000044167416054436041860000007096529234324047022_);" points="35.63,628.93 35.63,685.81 
 		1149.25,685.81 1149.25,628.93 	"/>
 </g>
 <rect x="1178.82" y="280.5" width="656.43" height="88"/>
