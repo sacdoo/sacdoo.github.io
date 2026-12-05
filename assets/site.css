@@ -528,6 +528,7 @@ html.kbd .pj-strat-tog:focus-visible{outline:2px solid currentColor;outline-offs
 .pj-strat-nav .dots i.on{background:var(--ink);width:36px}
 .pj-strat-nav button{-webkit-appearance:none;appearance:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:opacity .2s}
 .pj-strat-nav button svg{display:block}
+.pj-strat-nav .close{width:auto;margin-left:14px;padding:0 4px 0 12px;border-radius:22px;gap:7px;display:inline-flex;align-items:center;font:600 15px/1 var(--f-body);letter-spacing:-.01em}
 @media (hover:hover){.pj-strat-nav button:not(:disabled):hover{opacity:.55}}
 .pj-strat-nav button:disabled{color:#c4c7cd;cursor:default}
 .pj-strat-nav button:focus,.pj-strat-nav button:focus-visible{outline:none}
