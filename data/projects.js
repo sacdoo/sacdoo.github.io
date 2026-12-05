@@ -25,28 +25,28 @@ window.PROJECTS = [
    "h": "성장은 증명됐지만 고객이 따를 ‘브랜드의 기준’은 비어 있었다",
    "p": "애슬러는 고객 니즈에 집중한 제품 전략으로 빠르게 성장했지만 시장 선점을 위해 시각 · 언어 체계와 정서적 가치 · 큐레이션의 기준을 후순위로 두었습니다. 리뉴얼의 과제는 이미 증명된 강점을 브랜드의 기준으로 날카롭게 만드는 일이었습니다.",
    "img": "athler-strategy-p18.svg",
-   "ar": 2.5979
+   "ar": 2.5979, "board": "athler-p18"
   },
   {
    "sec": "Strategy & Concept",
    "h": "Reference Yourself: 흐릿했던 나를 선명한 기준으로",
    "p": "타깃 고객 인터뷰에서 취향 · 감도 · 신뢰라는 세 가지 선택 기준을 읽었습니다. 세 인사이트를 하나로 모아 외부의 기준을 따르는 대신 ‘나에게서 시작하는 기준’을 브랜드의 에센스로 정리했습니다.",
    "img": "athler-strategy-p19.svg",
-   "ar": 2.5979
+   "ar": 2.5979, "board": "athler-p19"
   },
   {
    "sec": "Strategy & Concept",
    "h": "브랜딩은 Reference를 향하고 제품은 Seeker를 위해 설계하다",
    "p": "애슬러는 두 개의 페르소나를 함께 설계했습니다. 기준이 되는 사람은 브랜드의 지향점이고 취향을 찾고 있는 사람은 성장을 이끌 핵심 고객층입니다. 입점사는 가진 가치를 다시 보이게 만드는 파트너로 정의했습니다.",
    "img": "athler-strategy-p20.svg",
-   "ar": 2.5979
+   "ar": 2.5979, "board": "athler-p20"
   },
   {
    "sec": "Strategy & Concept",
    "h": "두 축이 만나는 하나의 기준: Reference를 형태로 옮기다",
    "p": "심볼은 사용자의 축과 애슬러의 축이 하나의 중심 Reference에서 만나는 구조입니다. 기준에서 좌우로 확장되는 선은 나에게서 시작되는 다양한 선택과 가능성을 뜻합니다.",
    "img": "athler-strategy-p21.svg",
-   "ar": 2.5979
+   "ar": 2.5979, "board": "athler-p21"
   }
  ],
  "credits": [],
@@ -98,7 +98,7 @@ window.PROJECTS = [
 },
 {
   slug:'kbank2025', title:'Kbank', client:'Kbank', year:'2025',
-  strategy:[{"sec": "Context / Problem", "h": "편리함을 넘어 ‘기분 좋은’ 은행이 되기 위해", "p": "국내 첫 인터넷전문은행으로 출발한 케이뱅크는 1500만 명이 넘는 고객이 쓰는 금융 플랫폼이 되었습니다. 다음 과제는 편리함을 넘어 고객이 금융을 쓰며 느끼는 기분을 브랜드의 언어로 만드는 일이었습니다.", "img": "kbank-strategy-p24.svg", "ar": 2.5979}, {"sec": "Strategy & Concept", "h": "Discovery: 기분 좋은 금융의 순간을 발견하는 렌즈", "p": "케이뱅크가 바라보는 기분 좋은 금융 경험은 편리함과 혜택 그리고 그 안의 즐거움처럼 매일의 순간 속에 있습니다. 이 순간을 케이뱅크만의 시각으로 바라보고 담아내는 ‘렌즈’를 브랜드의 중심 개념으로 세웠습니다.", "img": "kbank-strategy-p25.svg", "ar": 2.5979}, {"sec": "Visual Identity", "h": "Squircle: 사각의 안정감과 원형의 자유로움이 만난 렌즈", "p": "금융 · 기술 · 신뢰의 안정감을 담은 사각과 새로운 가능성과 즐거움을 향한 원의 자유로움이 만나 케이뱅크의 관점이 담긴 렌즈가 됩니다. 원형을 지키는 범위에서만 늘려 쓰고 K 런처에서는 브랜드의 얼굴이 됩니다.", "img": "kbank-strategy-p26.svg", "ar": 2.5979}, {"sec": "Visual Identity", "h": "Frame Finder: 초점을 맞추고 포착하고 하나로 잇다", "p": "렌즈의 형태와 표현 방법에서 착안한 프레임 파인더는 쓰임에 따라 세 단계로 전개됩니다. 하나의 프레임이 핵심에 초점을 맞추고 두 프레임이 대상을 포착하며 여러 프레임이 겹쳐 기분 좋은 경험을 하나로 잇습니다.", "img": "kbank-strategy-p27.svg", "ar": 2.5979}, {"sec": "Visual Identity", "h": "Clear Blue: 케이뱅크 블루에 청량함을 더하다", "p": "케이뱅크를 대표하는 블루에 ‘기분 좋음’과 청량감을 표현하는 밝은 블루를 더했습니다. 대비가 적은 그라데이션 단계로 키비주얼과 앱 화면을 채우고 사진에서도 블루의 색온도를 유지합니다.", "img": "kbank-strategy-p28.svg", "ar": 2.5979}],
+  strategy:[{"sec": "Context / Problem", "h": "편리함을 넘어 ‘기분 좋은’ 은행이 되기 위해", "p": "국내 첫 인터넷전문은행으로 출발한 케이뱅크는 1500만 명이 넘는 고객이 쓰는 금융 플랫폼이 되었습니다. 다음 과제는 편리함을 넘어 고객이 금융을 쓰며 느끼는 기분을 브랜드의 언어로 만드는 일이었습니다.", "img": "kbank-strategy-p24.svg", "ar": 2.5979, "board": "kbank-p24"}, {"sec": "Strategy & Concept", "h": "Discovery: 기분 좋은 금융의 순간을 발견하는 렌즈", "p": "케이뱅크가 바라보는 기분 좋은 금융 경험은 편리함과 혜택 그리고 그 안의 즐거움처럼 매일의 순간 속에 있습니다. 이 순간을 케이뱅크만의 시각으로 바라보고 담아내는 ‘렌즈’를 브랜드의 중심 개념으로 세웠습니다.", "img": "kbank-strategy-p25.svg", "ar": 2.5979, "board": "kbank-p25"}, {"sec": "Visual Identity", "h": "Squircle: 사각의 안정감과 원형의 자유로움이 만난 렌즈", "p": "금융 · 기술 · 신뢰의 안정감을 담은 사각과 새로운 가능성과 즐거움을 향한 원의 자유로움이 만나 케이뱅크의 관점이 담긴 렌즈가 됩니다. 원형을 지키는 범위에서만 늘려 쓰고 K 런처에서는 브랜드의 얼굴이 됩니다.", "img": "kbank-strategy-p26.svg", "ar": 2.5979, "board": "kbank-p26"}, {"sec": "Visual Identity", "h": "Frame Finder: 초점을 맞추고 포착하고 하나로 잇다", "p": "렌즈의 형태와 표현 방법에서 착안한 프레임 파인더는 쓰임에 따라 세 단계로 전개됩니다. 하나의 프레임이 핵심에 초점을 맞추고 두 프레임이 대상을 포착하며 여러 프레임이 겹쳐 기분 좋은 경험을 하나로 잇습니다.", "img": "kbank-strategy-p27.svg", "ar": 2.5979, "board": "kbank-p27"}, {"sec": "Visual Identity", "h": "Clear Blue: 케이뱅크 블루에 청량함을 더하다", "p": "케이뱅크를 대표하는 블루에 ‘기분 좋음’과 청량감을 표현하는 밝은 블루를 더했습니다. 대비가 적은 그라데이션 단계로 키비주얼과 앱 화면을 채우고 사진에서도 블루의 색온도를 유지합니다.", "img": "kbank-strategy-p28.svg", "ar": 2.5979, "board": "kbank-p28"}],
   bg:'white',
   type:'Rebranding',
   contrib:'Keyvisual Design, Motion Identity, Brand Film',
@@ -133,7 +133,7 @@ window.PROJECTS = [
 },
 {
   slug:'rise-etf', title:'Rise ETF', client:'KB Asset Management KB자산운용', year:'2023',
-  strategy:[{"sec": "Context / Problem", "h": "시장 3위의 ETF는 왜 ‘그 외’로 보였을까", "p": "ETF 시장은 고객의 머릿속에서 1군과 그 외로 나뉩니다. KB STAR는 시장 3위였지만 그룹명에 기댄 이름으로는 그 외에서 벗어나기 어려웠습니다. 상품보다 이름부터 바꾸는 변화가 필요했던 이유입니다.", "img": "rise-strategy-p29.svg", "ar": 2.5979}, {"sec": "Strategy & Concept", "h": "IMPACT & IMPRINT: 3군이 아닌 탑티어로 각인되다", "p": "리뉴얼은 ‘Impact & Imprint’라는 전략 아래 아이덴티티를 더 선명하게 만드는 데 집중했습니다. 이름부터 바꾸는 과감한 변화로 한 번에 인상을 남기고 그 인상이 1군의 존재감으로 오래 남도록 브랜드 전체를 하나로 설계했습니다.", "img": "rise-strategy-p30.svg", "ar": 2.5979}, {"sec": "Strategy & Concept", "h": "Future Investment, Proactive ETF: 가장 먼저 미래 가치를 현실화하다", "p": "ETF는 지극히 현실적으로 미래를 준비하는 개인연금 투자 수단입니다. 미래 가치를 따라가며 현재 시장을 빠르게 반영하는 ETF만의 고유함을 ‘미래의 현행화’로 정의하고 이를 브랜드 비전의 출발점으로 삼았습니다.", "img": "rise-strategy-p31.svg", "ar": 2.5979}, {"sec": "Strategy & Concept", "h": "RISE: 다가오는 내일, 떠오르는 투자", "p": "새 이름은 1군 사이에서 한 번에 기억되고 KB에 기대지 않으며 연금 투자의 기대를 한 단어로 말해야 했습니다. RISE는 매일 꾸준히 떠오르는 해처럼 오르는 투자와 다가오는 내일을 한 단어에 담았습니다.", "img": "rise-strategy-p32.svg", "ar": 2.5979}, {"sec": "Visual Identity", "h": "Rise Tomorrow: 지금의 자산에서 다가오는 내일로", "p": "R과 i를 가르는 하나의 빗각은 지금의 자산에서 다가오는 내일로 떠오르는 상승선입니다. 이 각도는 ‘미래 가치의 안정적 현행화’라는 브랜드 컨셉을 그대로 그리고 R 그래픽에서는 탄탄한 기준선으로 이어져 다양한 ETF를 받칩니다.", "img": "rise-strategy-p33.svg", "ar": 2.5979}],
+  strategy:[{"sec": "Context / Problem", "h": "시장 3위의 ETF는 왜 ‘그 외’로 보였을까", "p": "ETF 시장은 고객의 머릿속에서 1군과 그 외로 나뉩니다. KB STAR는 시장 3위였지만 그룹명에 기댄 이름으로는 그 외에서 벗어나기 어려웠습니다. 상품보다 이름부터 바꾸는 변화가 필요했던 이유입니다.", "img": "rise-strategy-p29.svg", "ar": 2.5979, "board": "rise-p29"}, {"sec": "Strategy & Concept", "h": "IMPACT & IMPRINT: 3군이 아닌 탑티어로 각인되다", "p": "리뉴얼은 ‘Impact & Imprint’라는 전략 아래 아이덴티티를 더 선명하게 만드는 데 집중했습니다. 이름부터 바꾸는 과감한 변화로 한 번에 인상을 남기고 그 인상이 1군의 존재감으로 오래 남도록 브랜드 전체를 하나로 설계했습니다.", "img": "rise-strategy-p30.svg", "ar": 2.5979, "board": "rise-p30"}, {"sec": "Strategy & Concept", "h": "Future Investment, Proactive ETF: 가장 먼저 미래 가치를 현실화하다", "p": "ETF는 지극히 현실적으로 미래를 준비하는 개인연금 투자 수단입니다. 미래 가치를 따라가며 현재 시장을 빠르게 반영하는 ETF만의 고유함을 ‘미래의 현행화’로 정의하고 이를 브랜드 비전의 출발점으로 삼았습니다.", "img": "rise-strategy-p31.svg", "ar": 2.5979, "board": "rise-p31"}, {"sec": "Strategy & Concept", "h": "RISE: 다가오는 내일, 떠오르는 투자", "p": "새 이름은 1군 사이에서 한 번에 기억되고 KB에 기대지 않으며 연금 투자의 기대를 한 단어로 말해야 했습니다. RISE는 매일 꾸준히 떠오르는 해처럼 오르는 투자와 다가오는 내일을 한 단어에 담았습니다.", "img": "rise-strategy-p32.svg", "ar": 2.5979, "board": "rise-p32"}, {"sec": "Visual Identity", "h": "Rise Tomorrow: 지금의 자산에서 다가오는 내일로", "p": "R과 i를 가르는 하나의 빗각은 지금의 자산에서 다가오는 내일로 떠오르는 상승선입니다. 이 각도는 ‘미래 가치의 안정적 현행화’라는 브랜드 컨셉을 그대로 그리고 R 그래픽에서는 탄탄한 기준선으로 이어져 다양한 ETF를 받칩니다.", "img": "rise-strategy-p33.svg", "ar": 2.5979, "board": "rise-p33"}],
   bg:'white',
   type:'Rebranding',
   contrib:'Brand Design, Motion Identity, Brand Film',
@@ -169,7 +169,7 @@ window.PROJECTS = [
 },
 {
   slug:'cjone', title:'CJ ONE', client:'CJ OliveNetworks', year:'2023',
-  strategy:[{"sec": "Context / Challenge", "h": "포인트를 넘어 일상의 관계로", "p": "CJ ONE은 포인트 적립과 사용을 넘어, 일상의 혜택과 다채로운 문화 경험을 연결하는 라이프스타일 멤버십으로 브랜드의 역할을 확장했습니다.", "img": "cjone-strategy-p35.svg", "ar": 2.5979}, {"sec": "Strategy & Concept", "h": "일상 · 문화 · 경험: 하나로 이어지는 멤버십", "p": "CJ ONE은 생활 브랜드와 제휴처에서 쌓고 쓰는 일상의 혜택에 전시 · 공연 같은 문화 혜택과 다양한 이벤트 경험을 더해 왔습니다. 리뉴얼은 일상 · 문화 · 경험을 따로 두지 않고 하나의 흐름으로 잇는 데 초점을 맞췄습니다.", "img": "cjone-strategy-p36.svg", "ar": 2.5979}, {"sec": "Strategy & Concept", "h": "Prism: 일상의 혜택에서 다채로운 경험으로", "p": "CJ ONE은 매일 쌓고 쓰는 일상 속 혜택과 문화로 넓어지는 특별한 경험을 두 축으로 회원의 라이프스타일을 채웁니다. 두 축을 잇는 프리즘을 중심 모티프로 일관된 컬러 체계와 다양한 접점으로 확장되는 그래픽을 설계했습니다.", "img": "cjone-strategy-p37.svg", "ar": 2.5979}, {"sec": "Visual Identity", "h": "Prism: 하나의 보석에서 빛을 나누는 프리즘으로", "p": "제휴 브랜드가 하나로 모여 빛난다는 기존 심볼의 의미는 잇고 형태는 16개의 면으로 간결하게 정리했습니다. 프리즘이 빛을 나누듯 일상의 순간은 네 가지 빛으로 갈라지고 면을 가르는 사선은 그래픽 모티프 Prism Core로 확장됩니다.", "img": "cjone-strategy-p39.svg", "ar": 2.5979}],
+  strategy:[{"sec": "Context / Challenge", "h": "포인트를 넘어 일상의 관계로", "p": "CJ ONE은 포인트 적립과 사용을 넘어, 일상의 혜택과 다채로운 문화 경험을 연결하는 라이프스타일 멤버십으로 브랜드의 역할을 확장했습니다.", "img": "cjone-strategy-p35.svg", "ar": 2.5979, "board": "cjone-p35"}, {"sec": "Strategy & Concept", "h": "일상 · 문화 · 경험: 하나로 이어지는 멤버십", "p": "CJ ONE은 생활 브랜드와 제휴처에서 쌓고 쓰는 일상의 혜택에 전시 · 공연 같은 문화 혜택과 다양한 이벤트 경험을 더해 왔습니다. 리뉴얼은 일상 · 문화 · 경험을 따로 두지 않고 하나의 흐름으로 잇는 데 초점을 맞췄습니다.", "img": "cjone-strategy-p36.svg", "ar": 2.5979, "board": "cjone-p36"}, {"sec": "Strategy & Concept", "h": "Prism: 일상의 혜택에서 다채로운 경험으로", "p": "CJ ONE은 매일 쌓고 쓰는 일상 속 혜택과 문화로 넓어지는 특별한 경험을 두 축으로 회원의 라이프스타일을 채웁니다. 두 축을 잇는 프리즘을 중심 모티프로 일관된 컬러 체계와 다양한 접점으로 확장되는 그래픽을 설계했습니다.", "img": "cjone-strategy-p37.svg", "ar": 2.5979, "board": "cjone-p37"}, {"sec": "Visual Identity", "h": "Prism: 하나의 보석에서 빛을 나누는 프리즘으로", "p": "제휴 브랜드가 하나로 모여 빛난다는 기존 심볼의 의미는 잇고 형태는 16개의 면으로 간결하게 정리했습니다. 프리즘이 빛을 나누듯 일상의 순간은 네 가지 빛으로 갈라지고 면을 가르는 사선은 그래픽 모티프 Prism Core로 확장됩니다.", "img": "cjone-strategy-p39.svg", "ar": 2.5979, "board": "cjone-p39"}],
   bg:'black',
   type:'Rebranding',
   contrib:'Brand Design, Motion Identity',
@@ -202,7 +202,7 @@ window.PROJECTS = [
 },
 {
   slug:'kodex-brand', title:'Kodex ETF', client:'Samsung Asset Management 삼성자산운용', year:'2023',
-  strategy:[{"sec": "Context / Problem", "h": "투자자는 상품이 부족해서가 아니라 확신이 없어서 망설인다", "p": "시장 1위의 신뢰도는 있었지만 2030 세대에게 Kodex는 ‘오래된 상품’일 뿐이었습니다. 투자자들은 단순한 수익률 나열보다 ‘내 자산이 어디로 가고 있는지’ 알려줄 이정표를 원했습니다.", "img": "kodex-strategy-p08.svg", "ar": 2.5979}, {"sec": "Strategy & Concept", "h": "Navigation for Money: 투자의 방향을 시각화하다", "p": "사람들은 복잡한 숫자보다 ‘내가 잘 가고 있다’는 감각을 원합니다. 우리는 브랜드를 ‘읽는 정보’가 아닌 직관적으로 ‘따라갈 수 있는 표지판’으로 재정의했습니다.", "img": "kodex-strategy-p09.svg", "ar": 2.5979}, {"sec": "Strategy & Concept", "h": "투자를 돕는 존재(WHY)로서 신뢰와 방향성(HOW)을 담아 누구나 따라가고 싶은 길(WHAT)이 되다", "p": "HOW 단계에서 도출된 신뢰·생동감·방향성·친근함을 브랜드가 ‘어떻게 행동하는가’에 대한 기준으로 삼아 이를 일관된 비주얼 시스템으로 구조화했습니다.", "img": "kodex-strategy-p10.svg", "ar": 2.5979}, {"sec": "Strategy & Concept", "h": "Symbol Strategy: 성과가 아닌 방향을 설계하다", "p": "투자자는 ‘오르고 있다’는 직관적인 감각과 ‘어디에 있는가’라는 이성적인 확신이 동시에 필요합니다. 우리는 이 두 가지 경험을 하나의 심볼 시스템에 담았습니다.", "img": "kodex-strategy-p11.svg", "ar": 2.5979}],
+  strategy:[{"sec": "Context / Problem", "h": "투자자는 상품이 부족해서가 아니라 확신이 없어서 망설인다", "p": "시장 1위의 신뢰도는 있었지만 2030 세대에게 Kodex는 ‘오래된 상품’일 뿐이었습니다. 투자자들은 단순한 수익률 나열보다 ‘내 자산이 어디로 가고 있는지’ 알려줄 이정표를 원했습니다.", "img": "kodex-strategy-p08.svg", "ar": 2.5979, "board": "kodex-p08"}, {"sec": "Strategy & Concept", "h": "Navigation for Money: 투자의 방향을 시각화하다", "p": "사람들은 복잡한 숫자보다 ‘내가 잘 가고 있다’는 감각을 원합니다. 우리는 브랜드를 ‘읽는 정보’가 아닌 직관적으로 ‘따라갈 수 있는 표지판’으로 재정의했습니다.", "img": "kodex-strategy-p09.svg", "ar": 2.5979, "board": "kodex-p09"}, {"sec": "Strategy & Concept", "h": "투자를 돕는 존재(WHY)로서 신뢰와 방향성(HOW)을 담아 누구나 따라가고 싶은 길(WHAT)이 되다", "p": "HOW 단계에서 도출된 신뢰·생동감·방향성·친근함을 브랜드가 ‘어떻게 행동하는가’에 대한 기준으로 삼아 이를 일관된 비주얼 시스템으로 구조화했습니다.", "img": "kodex-strategy-p10.svg", "ar": 2.5979, "board": "kodex-p10"}, {"sec": "Strategy & Concept", "h": "Symbol Strategy: 성과가 아닌 방향을 설계하다", "p": "투자자는 ‘오르고 있다’는 직관적인 감각과 ‘어디에 있는가’라는 이성적인 확신이 동시에 필요합니다. 우리는 이 두 가지 경험을 하나의 심볼 시스템에 담았습니다.", "img": "kodex-strategy-p11.svg", "ar": 2.5979, "board": "kodex-p11"}],
   awards:[{name:'iF Design Award 2024 — Winner, Communication Branding', img:'assets/awards/samseoul-kodex-if.png'}],
   bg:'white',
   type:'Rebranding',
