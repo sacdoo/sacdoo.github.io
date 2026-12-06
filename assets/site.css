@@ -553,3 +553,6 @@ html.kbd .pj-strat-nav button:focus-visible{outline:2px solid var(--ink);outline
 .sb .t.w{color:#fff}
 .sb .t.tight{letter-spacing:-.035em}
 .sb .mo{position:absolute;display:block;left:calc(var(--x) * 100cqw / 1870.5);top:calc(var(--y) * 100cqw / 1870.5);width:calc(var(--w) * 100cqw / 1870.5);height:calc(var(--h) * 100cqw / 1870.5);mix-blend-mode:normal}
+/* project page: until the case content is rendered, keep the footer (big SAC STUDIO) out of sight so it never flashes on load */
+main#project:empty{min-height:100vh;min-height:100svh}
+main#project:empty+footer{visibility:hidden}
