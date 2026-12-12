@@ -132,6 +132,22 @@ html+=`<div class="pj-foot">
   </div>
 </div>`;
 document.getElementById('project').innerHTML=html;
+// desktop side list: every project as a short (2/3-height) thumbnail; the current one is marked and scrolled into view
+(()=>{
+  const still=q=>{ const t=q.thumb, b=t[1].split('?')[0], stem=b.replace(/\.[a-z0-9]+$/i,'');
+    if(t[0]==='lv') return {src:LOCAL+t[1].replace(/\.mp4$/,'')+'.thumb.jpg', zoom:t[3]};
+    if(t[0]==='L') return {src:LOCAL+t[1]};
+    if(t[0]==='b') return {src:LOCAL+b.split('/').pop(), remote:t[1]};
+    if(/\.(gif|webp)$/i.test(b)) return {src:LOCAL+stem+'.thumb.jpg'};
+    return {src:LOCAL+b, remote:IMG+t[1]}; };
+  const side=document.createElement('aside'); side.className='pj-side'; side.setAttribute('aria-label','Projects');
+  side.innerHTML='<nav class="ps-list">'+PROJECTS.map(q=>{ const s=still(q), cur=q===p, name=tc(q.label||q.title.replace(/\n/g,' '));
+    return `<a class="ps-item${cur?' is-cur':''}" href="project.html?p=${encodeURIComponent(q.slug)}"${cur?' aria-current="page"':''}>`+
+      `<span class="ps-thumb"><img ${CO} loading="lazy" alt="" src="${s.src}"${s.remote?` data-remote="${s.remote}" ${fb}`:''}${s.zoom?` style="transform:scale(${s.zoom})"`:''}></span>`+
+      `<span class="ps-t">${esc(name)}${q.type?`<small>${esc(q.type)}</small>`:''}</span></a>`; }).join('')+'</nav>';
+  document.body.insertBefore(side,document.getElementById('project'));
+  const c=side.querySelector('.is-cur'); if(c) requestAnimationFrame(()=>{ side.scrollTop=c.offsetTop-(side.clientHeight-c.offsetHeight)/2; });
+})();
 // optical left alignment for the big project name: pull the first letter back by its side bearing
 // (measured from the real glyph, in em so it scales with the clamp()ed font size)
 (function(){

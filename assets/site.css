@@ -556,3 +556,26 @@ html.kbd .pj-strat-nav button:focus-visible{outline:2px solid var(--ink);outline
 /* project page: until the case content is rendered, keep the footer (big SAC STUDIO) out of sight so it never flashes on load */
 main#project:empty{min-height:100vh;min-height:100svh}
 main#project:empty+footer{visibility:hidden}
+
+
+/* ======================================================================
+   Case pages (desktop): side list of all projects at the left edge
+   ====================================================================== */
+.pj-side{display:none}
+@media (min-width:1024px){
+  body[data-page="project"]{--side:clamp(240px,18vw,330px)}
+  .pj-side{display:block;position:fixed;left:0;top:0;bottom:0;z-index:15;width:var(--side);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:16px 16px 24px;background:var(--paper)}
+  .pj-side::-webkit-scrollbar{display:none}
+  body[data-page="project"] main#project,body[data-page="project"] footer.contact{margin-left:var(--side)}
+  body[data-page="project"] .bar{left:calc(var(--side) + (100vw - var(--side)) / 2);max-width:calc(100vw - var(--side) - 32px)}
+}
+.ps-list{display:flex;flex-direction:column;gap:14px}
+.ps-item{display:block;color:inherit;text-decoration:none;border-radius:4px}
+.ps-thumb{display:block;aspect-ratio:2.41154/1;border-radius:4px;overflow:hidden;background:#0d0d0d}   /* landing thumbnail (1.6077:1) cropped to 2/3 of its height */
+.ps-thumb img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.22,1,.36,1),opacity .3s ease}
+.ps-t{display:block;margin-top:7px;font-size:13px;font-weight:600;line-height:1.3;letter-spacing:-.005em}
+.ps-t small{display:block;margin-top:1px;font-size:12px;font-weight:400;color:var(--muted)}
+.ps-item:not(.is-cur) .ps-thumb img{opacity:.92}
+@media (hover:hover){.ps-item:hover .ps-thumb img{opacity:1;scale:1.04}}
+.ps-item.is-cur .ps-thumb{box-shadow:0 0 0 2px var(--paper),0 0 0 3.5px var(--ink)}
+.ps-item:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
