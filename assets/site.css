@@ -567,7 +567,6 @@ main#project:empty+footer{visibility:hidden}
   .pj-side{display:block;position:fixed;left:0;top:0;bottom:0;z-index:15;width:var(--side);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:16px 16px 24px;background:var(--paper)}
   .pj-side::-webkit-scrollbar{display:none}
   body[data-page="project"] main#project,body[data-page="project"] footer.contact{margin-left:var(--side)}
-  body[data-page="project"] .bar{left:calc(var(--side) + (100vw - var(--side)) / 2);max-width:calc(100vw - var(--side) - 32px)}
 }
 .ps-list{display:flex;flex-direction:column;gap:14px}
 .ps-item{display:block;color:inherit;text-decoration:none;border-radius:4px}
@@ -626,3 +625,5 @@ body[data-page="project"]:not([data-seamless]) .pj-media.just:not(.many) > figur
   body[data-page="project"]:not([data-seamless]) .pj-media.just.many{flex-wrap:nowrap}
   body[data-page="project"]:not([data-seamless]) .pj-media.just.many > figure{flex:var(--ar) 1 0!important;min-width:0}
 }
+.ps-item{transform-origin:50% 50%;will-change:transform;backface-visibility:hidden}
+.pj-side{perspective-origin:50% 100%}

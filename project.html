@@ -152,6 +152,21 @@ document.getElementById('project').innerHTML=html;
       '</a>'; }).join('')+'</nav>';
   document.body.insertBefore(side,document.getElementById('project'));
   const c=side.querySelector('.is-cur'); if(c) requestAnimationFrame(()=>{ side.scrollTop=c.offsetTop-(side.clientHeight-c.offsetHeight)/2; });
+  // thumbnails entering / leaving at the bottom of the list flip in 3D, like the phone stack on the home page
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const items=[...side.querySelectorAll('.ps-item')], MAX=72, CURVE=1.15, SHRINK=.12;
+    let raf=0;
+    const run=()=>{ raf=0; if(!side.offsetParent&&getComputedStyle(side).display==='none') return;
+      const H=side.clientHeight, st=side.scrollTop, hh=items[0].offsetHeight, Z=hh*1.6;   // flip zone: the last ~1.5 thumbnails
+      for(const it of items){
+        const cy=it.offsetTop-st+hh/2, x=Math.min(1,Math.max(0,(cy-(H-Z))/Z));
+        if(x<=0){ if(it._x){ it.style.transform=''; it._x=0; } continue; }
+        const k=Math.pow(x,CURVE), a=k*MAX, ty=-k*k*hh*.45, sc=1-SHRINK*k;
+        it.style.transform=`translateY(${ty.toFixed(1)}px) perspective(900px) rotateX(${a.toFixed(2)}deg) scale(${sc.toFixed(3)})`; it._x=x;
+      } };
+    const req=()=>{ if(!raf) raf=requestAnimationFrame(run); };
+    side.addEventListener('scroll',req,{passive:true}); addEventListener('resize',req); requestAnimationFrame(()=>requestAnimationFrame(run));
+  }
 })();
 // optical left alignment for the big project name: pull the first letter back by its side bearing
 // (measured from the real glyph, in em so it scales with the clamp()ed font size)
