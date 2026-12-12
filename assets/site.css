@@ -601,3 +601,6 @@ main#project:empty+footer{visibility:hidden}
   .ps-thumb{border-radius:8px}
   .ps-t{margin:6px 0 4px}
 }
+@media (min-width:1024px){
+  .pj-side{padding-top:clamp(96px,24vh,320px)}   /* empty band above the thumbnails, as in the reference */
+}

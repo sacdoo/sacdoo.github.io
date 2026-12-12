@@ -57,7 +57,7 @@ const i=Math.max(0,PROJECTS.findIndex(p=>p.slug===slug)); const p=PROJECTS[i]; c
 const KEEP_CAPS=new Set(['ETF','ZIC','ONE']);   // brand marks that stay upper-case (SK enmove ZIC, CJ ONE)
 const tc=t=>t.replace(/[A-Za-z0-9]+/g,w=>(w.length>2&&w===w.toUpperCase()&&/^[A-Z]+$/.test(w)&&!KEEP_CAPS.has(w))?w[0]+w.slice(1).toLowerCase():w);
 document.title=`${tc((p.label||p.title).replace(/\n/g,' '))} - SAC`;
-document.body.dataset.bg=p.bg||'white';
+document.body.dataset.bg='black'; // every case page on black
 if(p.seamless) document.body.dataset.seamless=''; // Behance board images read as one continuous canvas
 
 function media(m, cls){
@@ -142,9 +142,9 @@ document.getElementById('project').innerHTML=html;
     return {src:LOCAL+b, remote:IMG+t[1]}; };
   const side=document.createElement('aside'); side.className='pj-side'; side.setAttribute('aria-label','Projects');
   side.innerHTML='<nav class="ps-list">'+PROJECTS.map(q=>{ const s=still(q), cur=q===p, name=tc(q.label||q.title.replace(/\n/g,' '));
-    return `<a class="ps-item${cur?' is-cur':''}" href="project.html?p=${encodeURIComponent(q.slug)}"${cur?' aria-current="page"':''}>`+
+    return `<a class="ps-item${cur?' is-cur':''}" href="project.html?p=${encodeURIComponent(q.slug)}" aria-label="${esc(name)}"${cur?' aria-current="page"':''}>`+
       `<span class="ps-thumb"><img ${CO} loading="lazy" alt="" src="${s.src}"${s.remote?` data-remote="${s.remote}" ${fb}`:''}${s.zoom?` style="transform:scale(${s.zoom})"`:''}></span>`+
-      `<span class="ps-t">${esc(name)}${q.type?`<small>${esc(q.type)}</small>`:''}</span></a>`; }).join('')+'</nav>';
+      '</a>'; }).join('')+'</nav>';
   document.body.insertBefore(side,document.getElementById('project'));
   const c=side.querySelector('.is-cur'); if(c) requestAnimationFrame(()=>{ side.scrollTop=c.offsetTop-(side.clientHeight-c.offsetHeight)/2; });
 })();
