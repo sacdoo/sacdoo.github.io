@@ -102,7 +102,10 @@ let stratPlaced=false; const placeStrat=()=>{ if(!stratPlaced){ html+=STRAT_BOX;
 // body: first text = headline, second text = intro; after that short text = subheading, long = paragraph
 const BH=IS_BH&&!p.layoutIntro;
 let texts=BH?2:0, sub=null, row=[];
-const flush=()=>{ if(row.length){ html+=`<div class="pj-media">${row.join('')}</div>`; row=[]; } };
+// one .pj-media per visual line; a line of 2+ figures is justified (each grows with its aspect ratio) so they share one height
+let rowW=0;
+const flush=()=>{ if(row.length){ const just=row.length>1&&!row.some(f=>f.small);
+  html+=`<div class="pj-media${just?' just':''}${just&&row.length>2?' many':''}">${row.map(f=>just?f.h.replace('<figure ',`<figure style="--ar:${f.ar}" `):f.h).join('')}</div>`; row=[]; } rowW=0; };
 const closeSub=()=>{ if(sub){ html+=`<section class="pj-sub"><h3>${esc(sub.h||'')}</h3><div class="pj-text">${esc(sub.p||'')}</div></section>`; sub=null; } };
 let topOpen=true; const closeTop=()=>{ if(topOpen){ html+='</div>'; topOpen=false; } }; // credits (col 1) + slogan/body (col 2)
 let introOpen=!BH; if(introOpen) html+='<section class="pj-intro">'; else closeTop();
@@ -120,7 +123,9 @@ for(const b of p.body){
   if(introOpen){ html+='</section>'; introOpen=false; } closeTop();
   closeSub();
   const cls=b[2]<20?'small':b[2]<22?'fifth':b[2]<30?'quarter':b[2]<40?'third':b[2]<60?'half':'';
-  row.push(`<figure class="${cls}"><div class="box" style="aspect-ratio:${b[3]}">${media(b)}</div></figure>`);
+  if(row.length&&rowW+b[2]>100.5) flush();
+  rowW+=b[2];
+  row.push({ar:b[3],small:cls==='small',h:`<figure class="${cls}"><div class="box" style="aspect-ratio:${b[3]}">${media(b)}</div></figure>`});
 }
 if(introOpen) html+='</section>';
 closeTop();
