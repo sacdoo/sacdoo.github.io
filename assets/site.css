@@ -579,3 +579,25 @@ main#project:empty+footer{visibility:hidden}
 @media (hover:hover){.ps-item:hover .ps-thumb img{opacity:1;scale:1.04}}
 .ps-item.is-cur .ps-thumb{box-shadow:0 0 0 2px var(--paper),0 0 0 3.5px var(--ink)}
 .ps-item:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* ======================================================================
+   Case pages (≥721px): every image/video is a rounded block with 8px gaps
+   (after the Porto Rocha reference); the cover matches the content width
+   ====================================================================== */
+@media (min-width:721px){
+  body[data-page="project"]{--blk:8px}
+  body[data-page="project"] .pj-hero{width:auto;margin:var(--blk) var(--blk) 0;border-radius:8px;isolation:isolate}
+  body[data-page="project"]:not([data-seamless]) .pj-media{gap:var(--blk);margin-inline:calc(var(--blk) - var(--gutter))}
+  body[data-page="project"]:not([data-seamless]) .pj-media + .pj-media{margin-top:var(--blk)}
+  body[data-page="project"]:not([data-seamless]) .pj-media > figure.half{flex-basis:calc(50% - var(--blk) / 2)}
+  body[data-page="project"]:not([data-seamless]) .pj-media > figure.third{flex-basis:calc(33.333% - var(--blk) * 2 / 3)}
+  body[data-page="project"]:not([data-seamless]) .pj-media > figure.quarter{flex-basis:calc(25% - var(--blk) * 3 / 4)}
+  body[data-page="project"]:not([data-seamless]) .pj-media > figure.fifth{flex-basis:calc(20% - var(--blk) * 4 / 5)}
+  body[data-page="project"]:not([data-seamless]) .pj-media .box{border-radius:8px;isolation:isolate}
+}
+@media (min-width:1024px){
+  .pj-side{padding:var(--blk) 0 24px var(--blk)}          /* side list → 8px → first block, like the reference */
+  .ps-list{gap:var(--blk)}
+  .ps-thumb{border-radius:8px}
+  .ps-t{margin:6px 0 4px}
+}
