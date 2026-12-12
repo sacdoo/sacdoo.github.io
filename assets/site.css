@@ -198,7 +198,7 @@ body[data-seamless] .pj-media .box > img{position:static;height:auto}
 
 .ab-body{display:flex;flex-direction:column;gap:40px;min-width:0}
 .ab-lead{max-width:30ch}
-.ab-text{margin:0;font-size:17px;line-height:1.6;color:var(--muted);max-width:56ch}
+.ab-text{margin:0;font-size:17px;line-height:1.6;color:var(--muted);max-width:56ch;text-wrap:pretty}
 .ab-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-top:24px;border-top:1px solid var(--line)}
 @media (max-width:720px){.ab-cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .ab-col h3{margin:0 0 12px;font-size:13px;font-weight:500;color:var(--muted);letter-spacing:0}
