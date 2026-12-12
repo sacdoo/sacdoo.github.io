@@ -147,11 +147,35 @@ document.getElementById('project').innerHTML=html;
     return {src:LOCAL+b, remote:IMG+t[1]}; };
   const side=document.createElement('aside'); side.className='pj-side'; side.setAttribute('aria-label','Projects');
   side.innerHTML='<nav class="ps-list">'+PROJECTS.map(q=>{ const s=still(q), cur=q===p, name=tc(q.label||q.title.replace(/\n/g,' '));
-    return `<a class="ps-item${cur?' is-cur':''}" href="project.html?p=${encodeURIComponent(q.slug)}" aria-label="${esc(name)}"${cur?' aria-current="page"':''}>`+
+    return `<a class="ps-item${cur?' is-cur':''}" href="project.html?p=${encodeURIComponent(q.slug)}" aria-label="${esc(name)}" data-name="${esc(name)}" data-type="${esc(q.type||'')}"${cur?' aria-current="page"':''}>`+
       `<span class="ps-thumb"><img ${CO} loading="lazy" alt="" src="${s.src}"${s.remote?` data-remote="${s.remote}" ${fb}`:''}${s.zoom?` style="transform:scale(${s.zoom})"`:''}></span>`+
       '</a>'; }).join('')+'</nav>';
   document.body.insertBefore(side,document.getElementById('project'));
   const c=side.querySelector('.is-cur'); if(c) requestAnimationFrame(()=>{ side.scrollTop=c.offsetTop-(side.clientHeight-c.offsetHeight)/2; });
+  // hover label, as on the home page: pops up at the cursor with a spring and swings with the pointer
+  if(matchMedia('(hover: hover) and (pointer: fine)').matches){
+    const cap=document.createElement('div'); cap.className='ps-cap'; cap.setAttribute('aria-hidden','true'); document.body.appendChild(cap);
+    const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const sp=(k,c)=>({x:0,v:0,t:0,k,c}), px=sp(700,40), py=sp(700,40), op=sp(320,34), ps=sp(520,16), cr=sp(110,11);
+    ps.x=ps.t=.4;
+    let on=null, running=false, last=0, lastY=0;
+    const step=(o,dt)=>{ const a=o.k*(o.t-o.x)-o.c*o.v; o.v+=a*dt; o.x+=o.v*dt; return Math.abs(o.t-o.x)+Math.abs(o.v); };
+    const loop=now=>{ const dt=Math.min(.032,(now-last)/1000||.016); last=now; cr.t*=Math.pow(.04,dt);
+      let e=0; for(const o of [px,py,op,ps,cr]) e+=step(o,dt);
+      cap.style.opacity=Math.max(0,Math.min(1,op.x));
+      cap.style.transform=`translate(${px.x}px,${py.x}px) rotate(${RM?0:cr.x}deg) scale(${Math.max(0,ps.x)})`;
+      if(e>.001||on) requestAnimationFrame(loop); else running=false; };
+    const kick=()=>{ if(!running){ running=true; last=performance.now(); requestAnimationFrame(loop); } };
+    side.querySelectorAll('.ps-item').forEach(it=>{
+      it.addEventListener('pointerenter',e=>{ if(e.pointerType!=='mouse') return; on=it;
+        cap.innerHTML=it.dataset.name+(it.dataset.type?`<small>${it.dataset.type}</small>`:'');
+        if(op.x<.05){ px.x=px.t=e.clientX+18; py.x=py.t=e.clientY+18; } op.t=1; ps.t=1; ps.x=Math.min(ps.x,.4); lastY=e.clientY; kick(); });
+      it.addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse') return; px.t=e.clientX+18; py.t=e.clientY+18;
+        cr.t=Math.max(-22,Math.min(22,cr.t*.5-(e.clientY-lastY)*.9)); lastY=e.clientY; kick(); });
+      it.addEventListener('pointerleave',()=>{ if(on===it) on=null; op.t=0; ps.t=.4; cr.t=0; kick(); });
+    });
+    side.addEventListener('scroll',()=>{ if(on){ on=null; op.t=0; ps.t=.4; kick(); } },{passive:true});
+  }
   // thumbnails entering / leaving at the bottom of the list flip in 3D, like the phone stack on the home page
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
     const items=[...side.querySelectorAll('.ps-item')], MAX=72, CURVE=1.15, SHRINK=.12;

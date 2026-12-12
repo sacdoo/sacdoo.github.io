@@ -627,3 +627,8 @@ body[data-page="project"]:not([data-seamless]) .pj-media.just:not(.many) > figur
 }
 .ps-item{transform-origin:50% 50%;will-change:transform;backface-visibility:hidden}
 .pj-side{perspective-origin:50% 100%}
+/* side list hover label: same look as the home page thumbnail label */
+.ps-cap{position:fixed;left:0;top:0;z-index:70;pointer-events:none;opacity:0;white-space:nowrap;transform-origin:0 0;
+  padding:7px 13px;border-radius:6px;background:#fff;color:#111318;font:500 16px var(--f-mono);box-shadow:0 6px 16px -6px rgba(0,0,0,.35)}
+.ps-cap small{display:block;margin-top:2px;font-size:12px;font-weight:400;color:#6a6f7c}
+@media (max-width:1023px){.ps-cap{display:none}}
