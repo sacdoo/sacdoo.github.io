@@ -604,3 +604,7 @@ main#project:empty+footer{visibility:hidden}
 @media (min-width:1024px){
   .pj-side{padding-top:clamp(96px,24vh,320px)}   /* empty band above the thumbnails, as in the reference */
 }
+@media (min-width:721px){   /* Rationale drawer: the same rounded block as the images, 8px from the edges */
+  body[data-page="project"] .pj-strat{margin-inline:calc(var(--blk) - var(--gutter))}
+  body[data-page="project"] .pj-strat-panel{border-radius:8px;overflow:hidden;isolation:isolate}
+}
