@@ -636,3 +636,7 @@ body[data-page="project"]:not([data-seamless]) .pj-media.just:not(.many) > figur
 .ps-item:not(.is-cur) .ps-thumb img{opacity:1}
 .pj-side .ps-thumb img{filter:brightness(.6);transition:transform .6s cubic-bezier(.22,1,.36,1),scale .6s cubic-bezier(.22,1,.36,1),filter .35s ease}
 @media (hover:hover){.pj-side:hover .ps-thumb img{filter:none}}
+/* darker resting state; the current project has no line and simply stays bright */
+.pj-side .ps-thumb img{filter:brightness(.4)}
+.pj-side .ps-item.is-cur .ps-thumb img{filter:none}
+.ps-item.is-cur .ps-thumb::after{content:none}
