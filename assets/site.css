@@ -632,3 +632,7 @@ body[data-page="project"]:not([data-seamless]) .pj-media.just:not(.many) > figur
   padding:7px 13px;border-radius:6px;background:#fff;color:#111318;font:500 16px var(--f-mono);box-shadow:0 6px 16px -6px rgba(0,0,0,.35)}
 .ps-cap small{display:block;margin-top:2px;font-size:12px;font-weight:400;color:#6a6f7c}
 @media (max-width:1023px){.ps-cap{display:none}}
+/* side list: dimmed by default, back to full brightness while the pointer is over the list */
+.ps-item:not(.is-cur) .ps-thumb img{opacity:1}
+.pj-side .ps-thumb img{filter:brightness(.6);transition:transform .6s cubic-bezier(.22,1,.36,1),scale .6s cubic-bezier(.22,1,.36,1),filter .35s ease}
+@media (hover:hover){.pj-side:hover .ps-thumb img{filter:none}}
