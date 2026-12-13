@@ -64,12 +64,12 @@ function media(m, cls){
   const [t,src,w,ar]=m;
   let el;
   if(t==='i') el=`<img data-mirror="media" ${CO} loading="lazy" alt="" src="${LOCAL+src.split('?')[0]}" data-remote="${IMG+src}" ${fb}>`;
-  else if(t==='m') el=`<video data-mirror="media" ${CO} src="${LOCAL+src}" data-remote="${ASSET+src}" ${fb} autoplay muted loop playsinline preload="metadata"></video>`;
+  else if(t==='m') el=`<video data-mirror="media" ${CO} src="${LOCAL+src}" data-remote="${ASSET+src}" ${fb} data-auto muted loop playsinline preload="metadata"></video>`;
   else if(t==='x') el=`<iframe data-mirror="media" src="${src}" title="${esc(p.title)} interactive" allow="fullscreen"></iframe>`;
   else if(t==='L') el=`<img data-mirror="media" ${CO} loading="lazy" alt="" src="${LOCAL+src}">`;
-  else if(t==='l') el=`<video data-mirror="media" ${CO} src="${LOCAL+src}" autoplay muted loop playsinline preload="metadata"></video>`;
+  else if(t==='l') el=`<video data-mirror="media" ${CO} src="${LOCAL+src}" data-auto muted loop playsinline preload="metadata"></video>`;
   else if(t==='b') el=`<img data-mirror="media" ${CO} loading="lazy" alt="" src="${LOCAL+base(src)}" data-remote="${src}" ${fb}>`;
-  else if(t==='c') el=`<video data-mirror="media" ${CO} src="${LOCAL}ccv_${src}.mp4" data-ccv="${src}" onerror="this.outerHTML='<iframe data-mirror=&quot;media&quot; src=&quot;'+'${CCV(src)}'+'&quot; allow=&quot;autoplay; fullscreen&quot; title=&quot;video&quot;></iframe>'" autoplay muted loop playsinline preload="metadata"></video>`;
+  else if(t==='c') el=`<video data-mirror="media" ${CO} src="${LOCAL}ccv_${src}.mp4" data-ccv="${src}" onerror="this.outerHTML='<iframe data-mirror=&quot;media&quot; src=&quot;'+'${CCV(src)}'+'&quot; allow=&quot;autoplay; fullscreen&quot; title=&quot;video&quot;></iframe>'" data-auto muted loop playsinline preload="metadata"></video>`;
   else el=`<iframe data-mirror="media" src="https://player.vimeo.com/video/${src}?muted=1&autoplay=1&autopause=0&controls=0&loop=1&dnt=1" allow="autoplay; fullscreen; picture-in-picture" loading="lazy" title="${esc(p.title)} video"></iframe>`;
   return el;
 }
@@ -137,6 +137,15 @@ html+=`<div class="pj-foot">
   </div>
 </div>`;
 document.getElementById('project').innerHTML=html;
+// only the videos on (or near) the screen play; the rest stay paused and don't download until they come close.
+// (Every case-page video used to autoplay at once: up to 20 HD streams decoding together.)
+(()=>{
+  const vids=[...document.querySelectorAll('#project video[data-auto]')];
+  if(!('IntersectionObserver' in window)){ vids.forEach(v=>{ v.autoplay=true; v.play().catch(()=>{}); }); return; }
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ const v=e.target;
+    if(e.isIntersecting){ if(v.paused) v.play().catch(()=>{}); } else if(!v.paused) v.pause(); }),{rootMargin:'300px 0px'});
+  vids.forEach(v=>io.observe(v));
+})();
 // desktop side list: every project as a short (2/3-height) thumbnail; the current one is marked and scrolled into view
 (()=>{
   const still=q=>{ const t=q.thumb, b=t[1].split('?')[0], stem=b.replace(/\.[a-z0-9]+$/i,'');
