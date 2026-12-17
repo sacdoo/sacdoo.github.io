@@ -674,3 +674,17 @@ body[data-page="project"] .edge-dark::after{content:"";position:absolute;inset:0
 .ps-intro .hv-gd .gl.on{animation:ps-gflow 3.2s linear infinite}
 @keyframes ps-gflow{to{background-position:9em 0}}
 .ps-intro .hv-mo .tx{will-change:transform}
+/* "brand identity": green focus brackets fly in from far out and settle (fast, then slowing over ~0.5s);
+   everything else in the intro blurs over 0.5s, as if the focus landed on those words */
+.ps-intro .bt{display:inline-block;transition:filter .5s ease}
+.ps-intro .hv-gd,.ps-intro .hv-mo{transition:filter .5s ease}
+.ps-intro .hv-id .fc{position:absolute;width:.42em;height:.42em;border:0 solid #5ef05a;opacity:0;pointer-events:none;
+  transition:transform .5s cubic-bezier(.08,.82,.17,1),opacity .2s ease}
+.ps-intro .hv-id .tl{left:-.3em;top:-.14em;border-top-width:.065em;border-left-width:.065em;transform:translate(-1.4em,-1em)}
+.ps-intro .hv-id .tr{right:-.3em;top:-.14em;border-top-width:.065em;border-right-width:.065em;transform:translate(1.4em,-1em)}
+.ps-intro .hv-id .lb{left:-.3em;bottom:-.14em;border-bottom-width:.065em;border-left-width:.065em;transform:translate(-1.4em,1em)}
+.ps-intro .hv-id .rb{right:-.3em;bottom:-.14em;border-bottom-width:.065em;border-right-width:.065em;transform:translate(1.4em,1em)}
+@media (hover:hover) and (pointer:fine){
+  .ps-intro .hv-id:hover .fc{transform:none;opacity:1}
+  .ps-intro:has(.hv-id:hover) :is(.bt,.hv-gd,.hv-mo){filter:blur(3px)}
+}
