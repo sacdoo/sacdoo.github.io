@@ -667,7 +667,7 @@ body[data-page="project"] .edge-dark::after{content:"";position:absolute;inset:0
 .ps-intro .hv-svg{position:absolute;pointer-events:none;overflow:visible;opacity:0;transition:opacity .25s ease}
 .ps-intro .hv-id .tx{transition:opacity .25s ease}
 .ps-intro .hv-gd .gl{position:absolute;left:0;top:0;pointer-events:none;color:transparent;
-  background:linear-gradient(100deg,#0c7a3a 0%,#2fb04a 16%,#9be636 33%,#f1fb6e 48%,#86ec3c 63%,#1fa957 80%,#0c7a3a 100%) 0 0/9em 100% repeat-x;
+  background:linear-gradient(100deg,#00ff00 0%,#ffffff 50%,#00ff00 100%) 0 0/9em 100% repeat-x;
   -webkit-background-clip:text;background-clip:text;
   -webkit-mask:linear-gradient(90deg,transparent 25%,#000 32.5%,#000 67.5%,transparent 75%) var(--mp,-999px) 0/var(--mw,400%) 100% no-repeat;
   mask:linear-gradient(90deg,transparent 25%,#000 32.5%,#000 67.5%,transparent 75%) var(--mp,-999px) 0/var(--mw,400%) 100% no-repeat}
@@ -689,3 +689,6 @@ body[data-page="project"] .edge-dark::after{content:"";position:absolute;inset:0
   .ps-intro:has(.hv-id:hover) :is(.bt,.hv-gd,.hv-mo){filter:blur(3px)}
 }
 .sym-cursor.gone > span{opacity:0;transition:opacity .22s ease}   /* over the intro hover words the cursor shrinks away */
+/* "motion." trail: ghost copies left behind as it travels, fading white → #00ff00 → black */
+.ps-intro .hv-mo .tr-g{position:absolute;left:0;top:0;pointer-events:none;white-space:nowrap;color:#fff;z-index:0}
+.ps-intro .hv-mo .tx{position:relative;z-index:1}
