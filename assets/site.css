@@ -653,3 +653,9 @@ body[data-page="project"] .edge-dark::after{content:"";position:absolute;inset:0
 }
 .ps-intro p{margin:0;max-width:none;font-size:clamp(15px,1.2vw,18px);line-height:1.24;letter-spacing:-.01em;color:var(--muted);text-wrap:pretty}
 .ps-intro b{font-weight:600;color:var(--ink)}
+/* side intro, set from the Illustrator layout: Pretendard Medium, 120% leading, white + grey, one blank line between the two parts */
+@media (min-width:1024px){ .ps-intro{padding:6px 11px 16px} }
+.ps-intro p{font-family:"Pretendard Variable",Pretendard,var(--f-sans,system-ui),sans-serif;font-size:clamp(15px,.8vw,21px);font-weight:500;line-height:1.2;letter-spacing:0;color:#8c8c8c;text-wrap:wrap}
+.ps-intro p + p{margin-top:1.2em}
+.ps-intro .w{color:#fff}
+.ps-intro b{font-weight:500}

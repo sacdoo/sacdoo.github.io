@@ -157,7 +157,7 @@ document.getElementById('project').innerHTML=html;
     if(/\.(gif|webp)$/i.test(b)) return {src:LOCAL+stem+'.thumb.jpg'};
     return {src:LOCAL+b, remote:IMG+t[1]}; };
   const side=document.createElement('aside'); side.className='pj-side'; side.setAttribute('aria-label','Projects');
-  side.innerHTML='<div class="ps-intro"><p><b>I give life to brands.</b><br>Brand Animator &amp; Visual Designer based&nbsp;in&nbsp;Seoul.<br>Working across brand identity, motion systems and graphic designs.</p></div><nav class="ps-list">'+PROJECTS.map(q=>{ const s=still(q), cur=q===p, name=tc(q.label||q.title.replace(/\n/g,' '));
+  side.innerHTML='<div class="ps-intro"><p><span class="w">We give life to brands.</span><br>An independent design studio based&nbsp;in&nbsp;Seoul<br>working across</p><p class="w">brand identity,<br>graphic design,<br>and motion.</p></div><nav class="ps-list">'+PROJECTS.map(q=>{ const s=still(q), cur=q===p, name=tc(q.label||q.title.replace(/\n/g,' '));
     return `<a class="ps-item${cur?' is-cur':''}" href="project.html?p=${encodeURIComponent(q.slug)}" aria-label="${esc(name)}" data-name="${esc(name)}" data-type="${esc(q.type||'')}"${cur?' aria-current="page"':''}>`+
       `<span class="ps-thumb"><img ${CO} loading="lazy" alt="" src="${s.src}"${s.remote?` data-remote="${s.remote}" ${fb}`:''}${s.zoom?` style="transform:scale(${s.zoom})"`:''}></span>`+
       '</a>'; }).join('')+'</nav>';
