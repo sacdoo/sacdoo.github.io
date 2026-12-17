@@ -43,12 +43,12 @@ if(mo){
   let trailRaf=0, lastX=null, lastY=null, ghosts=0;
   const M=/matrix\(([^)]+)\)/;
   const sample=()=>{ const m=M.exec(getComputedStyle(tx).transform); const v=m?m[1].split(',').map(Number):[1,0,0,1,0,0]; return [v[4],v[5]]; };
-  const drop=(x,y)=>{ if(ghosts>90) return; const g=document.createElement('span'); g.className='tr-g'; g.setAttribute('aria-hidden','true'); g.textContent=tx.textContent;
+  const drop=(x,y)=>{ if(ghosts>160) return; const g=document.createElement('span'); g.className='tr-g'; g.setAttribute('aria-hidden','true'); g.textContent=tx.textContent;
     g.style.transform=`translate(${x}px,${y}px)`; mo.insertBefore(g,tx); ghosts++;
-    g.animate([{color:'#ffffff',opacity:1},{color:'#00ff00',opacity:1,offset:.35},{color:'#000000',opacity:1}],{duration:700,easing:'linear'}).onfinish=()=>{ g.remove(); ghosts--; }; };
+    g.animate([{color:'#ffffff',opacity:1},{color:'#00ff00',opacity:1,offset:.35},{color:'#000000',opacity:1}],{duration:260,easing:'linear'}).onfinish=()=>{ g.remove(); ghosts--; }; };
   const trail=()=>{ const [x,y]=sample();
     if(lastX===null){ lastX=x; lastY=y; }
-    else { const d=Math.hypot(x-lastX,y-lastY); if(d>=4){ const n=Math.min(6,Math.ceil(d/8)); for(let k=1;k<=n;k++) drop(lastX+(x-lastX)*k/n,lastY+(y-lastY)*k/n); lastX=x; lastY=y; } }   // fill fast jumps evenly
+    else { const d=Math.hypot(x-lastX,y-lastY); if(d>=1.5){ const n=Math.min(12,Math.ceil(d/2.5)); for(let k=1;k<=n;k++) drop(lastX+(x-lastX)*k/n,lastY+(y-lastY)*k/n); lastX=x; lastY=y; } }   // fill fast jumps evenly
     const moving=(anim&&anim.playState==='running')||(back&&back.playState==='running');
     trailRaf=moving?requestAnimationFrame(trail):0; if(!moving) lastX=null; };
   const startTrail=()=>{ if(!trailRaf) trailRaf=requestAnimationFrame(trail); };

@@ -16,10 +16,10 @@
   function loop(now){
     x+=(tx-x)*.4; y+=(ty-y)*.4;
     vel*=.88;                              // speed decays when the pointer slows/stops
-    const base=hot?HOT:MIN, target=gone?0:RM?(hot?HOT:1):Math.min(MAX, base+vel*.9);   // gone: shrinks to nothing over the intro hover words
+    const base=hot?HOT:MIN, target=gone?.3:RM?(hot?HOT:1):Math.min(MAX, base+vel*.9);   // gone: shrinks small over the intro hover words
     const a=380*(target-sc)-24*sv; sv+=a/60; sc+=sv/60;   // springy size
     el.style.transform=`translate(${x}px,${y}px)`;
-    box.style.transform=`scale(${(Math.max(gone?0:.2,sc)*34/110).toFixed(4)})`; // 34px base, box is 110px
+    box.style.transform=`scale(${(Math.max(.2,sc)*34/110).toFixed(4)})`; // 34px base, box is 110px
     raf=(Math.abs(tx-x)+Math.abs(ty-y)>.1||vel>.01||Math.abs(sv)>.01||Math.abs(target-sc)>.005)?requestAnimationFrame(loop):0;
   }
   function moveTo(cx,cy){
