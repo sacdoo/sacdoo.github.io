@@ -162,7 +162,7 @@ document.getElementById('project').innerHTML=html;
       `<span class="ps-thumb"><img ${CO} loading="lazy" alt="" src="${s.src}"${s.remote?` data-remote="${s.remote}" ${fb}`:''}${s.zoom?` style="transform:scale(${s.zoom})"`:''}></span>`+
       '</a>'; }).join('')+'</nav>';
   document.body.insertBefore(side,document.getElementById('project'));
-  const c=side.querySelector('.is-cur'); if(c) requestAnimationFrame(()=>{ side.scrollTop=c.offsetTop-(side.clientHeight-c.offsetHeight)/2; });
+  side.scrollTop=0;   // the list always opens at the top (intro + first thumbnails), not at the current project
   // hover label, as on the home page: pops up at the cursor with a spring and swings with the pointer
   if(matchMedia('(hover: hover) and (pointer: fine)').matches){
     const cap=document.createElement('div'); cap.className='ps-cap'; cap.setAttribute('aria-hidden','true'); document.body.appendChild(cap);
