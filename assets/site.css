@@ -640,3 +640,9 @@ body[data-page="project"]:not([data-seamless]) .pj-media.just:not(.many) > figur
 .pj-side .ps-thumb img{filter:brightness(.4)}
 .pj-side .ps-item.is-cur .ps-thumb img{filter:none}
 .ps-item.is-cur .ps-thumb::after{content:none}
+
+/* media with a pure-black background: a very faint warm-white gradient lifts the block just enough
+   to see where it ends against the black page (screen blend: lifts the blacks, leaves the content) */
+body[data-page="project"] .edge-dark::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;mix-blend-mode:screen;
+  background:linear-gradient(180deg,rgba(250,246,236,.075) 0%,rgba(250,246,236,.035) 55%,rgba(250,246,236,.02) 100%);
+  box-shadow:inset 0 0 0 1px rgba(250,246,236,.05)}

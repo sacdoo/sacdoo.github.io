@@ -60,6 +60,8 @@ document.title=`${tc((p.label||p.title).replace(/\n/g,' '))} - SAC`;
 document.body.dataset.bg='black'; // every case page on black
 if(p.seamless) document.body.dataset.seamless=''; // Behance board images read as one continuous canvas
 
+const EDGE_DARK=new Set(["athler-04.mp4", "athler-06.mp4", "athler-14.mp4", "athler-18.mp4", "athler-19.jpg", "kbank_1211576220.mp4", "kbank_1211576230.mp4", "BbmfaOxcV0ZLsqATrvNXy0fTXg.jpg", "e7JJx5zEYsYndmckLc9n2NHiqc.mp4", "5031vglzcYpaXxpXos3prXVDes.png", "dKyltR4muxDlFD8zvvQfA28sFx4.png", "XjCgqiapcRtEUtyy6mmF1MfllE.mp4", "E1LFWdK2sgDfZvO1QokpTOIKPQ.mp4", "P1tz3kQ1tiMkARfz636JSksFH0.png", "lwD4hdvF1V1BGZbrNIwzn6VU.jpg", "HGwCGM15ODmsImohh9OpOJKUHU.jpg", "FuG01cIoFL7TFdl1Baa2DVXak.jpg", "tDoWu1OrX19y3DEyt6fSqDM8RA.jpg", "Y0zBcb9GGsbHfXsut6zJaEzS38.gif", "nBdoYy6qv7mbxNmYZIQieHNY.png", "burberry-knight-h.mp4", "Qruvq4Aqis7", "58803a239178347.69243b86679a5.png", "ebe3ab239178347.69243b8669ef9.png", "39f24c239178347.69243b8669101.png", "d1ce0a239178347.69243b86687cf.png", "a94afd239178347.69243b86681d9.png", "4b6378239178347.69243b866a65e.png", "dc4086239178347.69243b866b09a.png", "802cc9239178347.69243b86696d4.png", "DJx9rRk4-P-", "b56a7d239178347.692447a86a455.png", "4d9b74239178347.692447a86934a.png", "furry_fox_full.jpg", "furry_bape_macro1.jpg", "furry_bape_full.jpg", "furry_playboy_full.jpg", "furry_playboy_macro1.jpg", "furry_puma_macro1.jpg", "furry_puma_full.jpg", "furry_maison_full.jpg", "furry_maison_macro1.jpg", "furry_puma_macro0.jpg"]); // media whose edges are pure black (found by scanning every file); athler-09/11 left out on purpose: they read as one piece with their neighbours
+const edgeKey=src=>String(src).split('?')[0].split('/').pop();
 function media(m, cls){
   const [t,src,w,ar]=m;
   let el;
@@ -74,7 +76,7 @@ function media(m, cls){
   return el;
 }
 let html='';
-if(p.hero){ html+=`<div class="pj-hero${p.hero[4]==='contain'?' contain':''}${p.hero[0]==='x'?' is-x':''}" data-mirror="box" style="aspect-ratio:${p.hero[3]}">${media(p.hero)}${p.heroSound?'<button type="button" class="pj-sound" aria-pressed="false">Sound on</button>':''}</div>`; }
+if(p.hero){ html+=`<div class="pj-hero${p.hero[4]==='contain'?' contain':''}${EDGE_DARK.has(edgeKey(p.hero[1]))?' edge-dark':''}${p.hero[0]==='x'?' is-x':''}" data-mirror="box" style="aspect-ratio:${p.hero[3]}">${media(p.hero)}${p.heroSound?'<button type="button" class="pj-sound" aria-pressed="false">Sound on</button>':''}</div>`; }
 const IS_BH=p.source==='behance', IS_SAM=!p.source;
 const owner=p.owner||(p.credits.find(([r])=>/project owner/i.test(r))||[,p.client])[1];
 const contrib=p.contrib||[...new Set(p.credits.filter(([r,n])=>n.split(/,\s*/).includes(ME)).map(([r])=>r.replace(/\b\w/g,c=>c.toUpperCase()).replace(/^Motion Graphic$/,'Motion Graphics')))].join(', ');
@@ -125,7 +127,7 @@ for(const b of p.body){
   const cls=b[2]<20?'small':b[2]<22?'fifth':b[2]<30?'quarter':b[2]<40?'third':b[2]<60?'half':'';
   if(row.length&&rowW+b[2]>100.5) flush();
   rowW+=b[2];
-  row.push({ar:b[3],small:cls==='small',h:`<figure class="${cls}"><div class="box" style="aspect-ratio:${b[3]}">${media(b)}</div></figure>`});
+  row.push({ar:b[3],small:cls==='small',h:`<figure class="${cls}"><div class="box${EDGE_DARK.has(edgeKey(b[1]))?' edge-dark':''}" style="aspect-ratio:${b[3]}">${media(b)}</div></figure>`});
 }
 if(introOpen) html+='</section>';
 closeTop();
