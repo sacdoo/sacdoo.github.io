@@ -157,7 +157,7 @@ document.getElementById('project').innerHTML=html;
     if(/\.(gif|webp)$/i.test(b)) return {src:LOCAL+stem+'.thumb.jpg'};
     return {src:LOCAL+b, remote:IMG+t[1]}; };
   const side=document.createElement('aside'); side.className='pj-side'; side.setAttribute('aria-label','Projects');
-  side.innerHTML='<div class="ps-intro"><p><span class="w">We give life to brands.</span><br>An independent design studio based&nbsp;in&nbsp;Seoul<br>working across</p><p class="w">brand identity,<br>graphic design,<br>and motion.</p></div><nav class="ps-list">'+PROJECTS.map(q=>{ const s=still(q), cur=q===p, name=tc(q.label||q.title.replace(/\n/g,' '));
+  side.innerHTML='<div class="ps-intro"><p><span class="w">We give life to brands.</span><br>An independent design studio based&nbsp;in&nbsp;Seoul<br>working across</p><p class="w"><span class="hv hv-id"><span class="tx">brand identity</span></span>,<br><span class="hv hv-gd"><span class="tx">graphic design</span><span class="gl" aria-hidden="true">graphic design</span></span>,<br>and <span class="hv hv-mo"><span class="tx">motion.</span></span></p></div><nav class="ps-list">'+PROJECTS.map(q=>{ const s=still(q), cur=q===p, name=tc(q.label||q.title.replace(/\n/g,' '));
     return `<a class="ps-item${cur?' is-cur':''}" href="project.html?p=${encodeURIComponent(q.slug)}" aria-label="${esc(name)}" data-name="${esc(name)}" data-type="${esc(q.type||'')}"${cur?' aria-current="page"':''}>`+
       `<span class="ps-thumb"><img ${CO} loading="lazy" alt="" src="${s.src}"${s.remote?` data-remote="${s.remote}" ${fb}`:''}${s.zoom?` style="transform:scale(${s.zoom})"`:''}></span>`+
       '</a>'; }).join('')+'</nav>';
@@ -309,6 +309,7 @@ if(snd){ const hv=snd.parentNode.querySelector('video'); snd.onclick=()=>{ hv.mu
 <script src="assets/menu.js?v=1794551949"></script>
 <script src="assets/video-tap.js?v=1794551949"></script>
 <script src="assets/cursor/cursor.js?v=1794551949"></script>
+<script src="assets/intro-hover.js?v=1"></script>
 <script src="assets/text-pressure.js?v=1794551949"></script>
 </body>
 </html>
