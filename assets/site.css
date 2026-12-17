@@ -651,5 +651,5 @@ body[data-page="project"] .edge-dark::after{content:"";position:absolute;inset:0
   .pj-side{padding-top:var(--blk)}
   .ps-intro{min-height:calc(clamp(96px,24vh,320px) - var(--blk));padding:6px 4px 16px}
 }
-.ps-intro p{margin:0;max-width:none;font-size:12.5px;line-height:1.32;letter-spacing:-.006em;color:var(--muted);text-wrap:pretty}
+.ps-intro p{margin:0;max-width:none;font-size:clamp(15px,1.2vw,18px);line-height:1.24;letter-spacing:-.01em;color:var(--muted);text-wrap:pretty}
 .ps-intro b{font-weight:600;color:var(--ink)}
