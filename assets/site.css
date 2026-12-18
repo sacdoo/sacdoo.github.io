@@ -660,7 +660,7 @@ body[data-page="project"] .edge-dark::after{content:"";position:absolute;inset:0
 .ps-intro .w{color:#fff}
 .ps-intro b{font-weight:500}
 /* side intro: bold, with hover pieces (assets/intro-hover.js) */
-.ps-intro p{font-weight:700}
+.ps-intro p{font-weight:500}
 .ps-intro .hv{position:relative;display:inline-block}
 .ps-intro .hv .tx{display:inline-block}
 .ps-intro .bl{display:inline-block;width:0;height:0;vertical-align:baseline}
