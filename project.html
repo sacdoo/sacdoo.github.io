@@ -127,7 +127,7 @@ for(const b of p.body){
   const cls=b[2]<20?'small':b[2]<22?'fifth':b[2]<30?'quarter':b[2]<40?'third':b[2]<60?'half':'';
   if(row.length&&rowW+b[2]>100.5) flush();
   rowW+=b[2];
-  row.push({ar:b[3],small:cls==='small',h:`<figure class="${cls}"><div class="box${EDGE_DARK.has(edgeKey(b[1]))?' edge-dark':''}" style="aspect-ratio:${b[3]}">${media(b)}</div></figure>`});
+  row.push({ar:b[3],small:cls==='small',h:`<figure class="${cls}"><div class="box${EDGE_DARK.has(edgeKey(b[1]))?' edge-dark':''}${b[4]==='nozoom'?' nozoom':''}" style="aspect-ratio:${b[3]}">${media(b)}</div></figure>`});
 }
 if(introOpen) html+='</section>';
 closeTop();

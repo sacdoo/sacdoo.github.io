@@ -613,6 +613,7 @@ main#project:empty+footer{visibility:hidden}
 body[data-page="project"]:not([data-seamless]) .pj-media .box > :is(img,video),
 body[data-page="project"] .pj-hero:not(.contain) > :is(img,video){scale:1.02}
 .ps-thumb img{scale:1.02}
+body[data-page="project"] .pj-media .box.nozoom > :is(img,video){scale:none}   /* frames whose content runs to the edge (e.g. Xi palette): show the whole frame */
 @media (hover:hover){.ps-item:hover .ps-thumb img{scale:1.06}}
 /* selected project: a thin line drawn inside the thumbnail, not a ring outside it */
 .ps-thumb{position:relative}
