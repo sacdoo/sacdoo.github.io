@@ -123,7 +123,8 @@ window.PROJECTS = [
   ["L", "commoneats-06.jpg", 50, 2],
   ["L", "commoneats-07.jpg", 100, 2],
   ["L", "commoneats-08.jpg", 50, 2],
-  ["L", "commoneats-09.jpg", 50, 2]
+  ["L", "commoneats-09.jpg", 50, 2],
+  ["L", "commoneats-10.jpg", 100, 2]
  ]
 },
 {
