@@ -366,7 +366,8 @@ True to Woori`,
   ["L", "namedxi-10.jpg?v=2", 100, 1.7778],
   ["L", "namedxi-11.jpg?v=2", 50, 1.7778],
   ["L", "namedxi-12.jpg?v=2", 50, 1.7778],
-  ["L", "namedxi-13.jpg?v=2", 100, 1.7778]
+  ["L", "namedxi-13.jpg?v=2", 100, 1.7778],
+  ["L", "namedxi-14.jpg", 100, 1.7778]
  ]
 },
 {
