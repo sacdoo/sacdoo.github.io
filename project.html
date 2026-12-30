@@ -151,6 +151,7 @@ document.getElementById('project').innerHTML=html;
 // desktop side list: every project as a short (2/3-height) thumbnail; the current one is marked and scrolled into view
 (()=>{
   const still=q=>{ const t=q.thumb, b=t[1].split('?')[0], stem=b.replace(/\.[a-z0-9]+$/i,'');
+    if(q.side) return {src:LOCAL+q.side};   // side-list-only image (e.g. logo framed smaller for the wide 2.41:1 crop)
     if(t[0]==='lv') return {src:LOCAL+t[1].replace(/\.mp4$/,'')+'.thumb.jpg', zoom:t[3]};
     if(t[0]==='L') return {src:LOCAL+t[1]};
     if(t[0]==='b') return {src:LOCAL+b.split('/').pop(), remote:t[1]};
