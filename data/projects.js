@@ -308,7 +308,8 @@ into Exciting Anticipation.`,
   contrib:'Motion Identity, Brand Film',
   role:['Brand Strategy & Concept','Visual Identity'],
   thumb:['i','a7VEaPeMpVK5B4XrqjynNuNNE.jpg?width=1672&height=1040'],
-  hero:['i','WuFzfNA3h7MiyERcuGyAG3ig.png?width=5834&height=3647',100,1.8],
+  hero:['m','8AefE0M25D16nXxlqXi2t5WdBg.mp4',100,1.7778],
+  heroSound:true,
   body:[
     `Renewing the Basics, Redefining the Standard`,
     `WOORICARD’s “Card’s Standard” line is known for some of the best benefits on the market, yet apart from character collaborations it was never a card people wanted for its design. In 2023, its tenth year since spinning off from Woori Bank’s credit card business and the year it launched its own payment network, Woori Card set out to make a bigger leap. We redefined its brand identity for the long term and built a design system that delivers a consistent brand experience.`,
@@ -331,8 +332,7 @@ True to Woori`,
     ['m','4mVSe2jMSejTzjZHuPZ5lQ4.mp4',96,2.462],
     ['i','grlt23gEK8GAiIoD8XoPusyA4L4.jpg?scale-down-to=2048&width=2560&height=1710',96,1.497],
     ['i','cGosczaLT8A8BTA7c6uwoTXwaeY.jpg?scale-down-to=2048&width=2560&height=1513',96,1.692],
-    ['i','kjxivPSxaNPpPGbDW6Un6geymk.jpg?scale-down-to=2048&width=2486&height=1680',96,1.48],
-    ['m','8AefE0M25D16nXxlqXi2t5WdBg.mp4',96,1.778]
+    ['i','kjxivPSxaNPpPGbDW6Un6geymk.jpg?scale-down-to=2048&width=2486&height=1680',96,1.48]
   ],
   credits:[['Project owner','WOORICARD 우리카드'],['Executive director','이해승'],['Creative director','강요셉, 하동미'],['Conceptor','김보미, 전용우'],['Designer','이연선, 이건희, 박윤서, 윤현동, 오인혁'],['Motion Graphic','엄태은']]
 },
