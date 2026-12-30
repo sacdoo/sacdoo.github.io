@@ -9,7 +9,7 @@ window.SOURCE_BASE = 'https://samseoul.com/branding/';
 window.PROJECTS = [
 {
  "slug": "common-eats",
- "side": "commoneats-side.jpg",
+ "side": "commoneats-side-v2.jpg",
  "bg": "black",
  "label": "COMMON EATS",
  "type": "Brand Film",
