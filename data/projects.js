@@ -350,7 +350,7 @@ True to Woori`,
  "credits": [],
  "heroSound": true,
  "hero": ["l", "namedxi-h.mp4", 100, 1.7778],
- "thumb": ["lv", "namedxi-logo-v3.mp4", 0],
+ "thumb": ["lv", "namedxi-logo-v4.mp4", 0, 0, 0, 0.1],
  "body": [
   "eXperience, iNSPIRATION.",
   "We made the brand film for the renewed Xi, GS E&C's apartment brand, with Named, who led the new identity. Xi now stands for eXperience Inspiration: everyday experiences that become inspiration, and inspiration that returns as better living. The film follows that loop, from the two words circling each other to the symbol drawn as one continuous stroke, then through the brand persona, Xi Deep Blue and the Flow & Clear visual language, out to welcome kits, signage and the buildings themselves.",

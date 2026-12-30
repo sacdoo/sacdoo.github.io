@@ -192,7 +192,7 @@ const thumbHTML=p=>{
   if(TOUCH&&p.thumb[0]==='lv') return stillImg(LOCAL+p.thumb[1].replace(/\.mp4$/,'')+'.thumb.jpg',p,p.thumb[3],LOCAL+p.thumb[1],p.thumb[4]?0:p.thumb[3]);
   if(TOUCH&&!['L','b'].includes(p.thumb[0])&&/\.(gif|webp)$/i.test(base)) return stillImg(LOCAL+stem+'.thumb.jpg',p,0,LOCAL+stem+'.thumb.mp4');
   if(p.thumb[0]==='lv'){ const f=p.thumb[1], st=f.replace(/\.mp4$/,''); // local logo-animation clip, still on its finished frame
-    return `<video class="thumb" data-mirror="media" ${CO} muted loop playsinline preload="auto" poster="${LOCAL+st}.thumb.jpg" src="${LOCAL+f}" data-t="${p.thumb[2]||0}"${p.thumb[4]?' data-still-zoom':''}${p.thumb[3]?` style="transform:scale(${p.thumb[3]})${p.thumb[3]<1?';box-shadow:0 0 0 100vmax #0d0d0d':''}"`:''} aria-label="${esc(p.title)}"></video>`; }
+    return `<video class="thumb" data-mirror="media" ${CO} muted loop playsinline preload="auto" poster="${LOCAL+st}.thumb.jpg" src="${LOCAL+f}" data-t="${p.thumb[2]||0}"${p.thumb[5]?` data-s="${p.thumb[5]}"`:''}${p.thumb[4]?' data-still-zoom':''}${p.thumb[3]?` style="transform:scale(${p.thumb[3]})${p.thumb[3]<1?';box-shadow:0 0 0 100vmax #0d0d0d':''}"`:''} aria-label="${esc(p.title)}"></video>`; }
   if(p.thumb[0]==='L') return `<img class="thumb" data-mirror="media" ${CO} loading="lazy" alt="${esc(p.title)}" src="${LOCAL+p.thumb[1]}">`;
   if(p.thumb[0]==='b') return `<img class="thumb" data-mirror="media" ${CO} loading="lazy" alt="${esc(p.title)}" src="${LOCAL+base.split('/').pop()}" data-remote="${p.thumb[1]}" onerror="if(this.dataset.remote){this.removeAttribute('crossorigin');this.src=this.dataset.remote;this.dataset.remote=''}">`;
   if(/\.(gif|webp)$/i.test(base)) // animated thumbs: converted to mp4 so they can stay still until hover
@@ -209,7 +209,7 @@ PROJECTS.forEach(p=>{
   if(v){ const t0=+v.dataset.t||0, rest=()=>{ try{ v.currentTime=t0; }catch(e){} };
     v.readyState>=1 ? rest() : v.addEventListener('loadedmetadata',rest,{once:true});
     const st0=v.getAttribute('style')||'', shrunk=/scale\(0\./.test(st0)||v.hasAttribute('data-still-zoom'); // still-only zoom → plays full-frame
-    const play=()=>{ if(shrunk) v.removeAttribute('style'); try{ v.currentTime=0; }catch(e){} v.play().catch(()=>{}); }, stop=()=>{ v.pause(); rest(); if(shrunk) v.setAttribute('style',st0); }; // hover starts the animation from its first frame (not the held end frame)
+    const play=()=>{ if(shrunk) v.removeAttribute('style'); try{ v.currentTime=+v.dataset.s||0; }catch(e){} v.play().catch(()=>{}); }, stop=()=>{ v.pause(); rest(); if(shrunk) v.setAttribute('style',st0); }; // hover starts the animation from its first frame, or from data-s (clips that open on a held still frame) — not the held end frame
     a.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse') play(); });
     a.addEventListener('pointerleave',stop); a.addEventListener('focus',play); a.addEventListener('blur',stop); }
 });
