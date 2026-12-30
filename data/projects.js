@@ -23,7 +23,7 @@ window.PROJECTS = [
  "credits": [],
  "heroSound": true,
  "hero": ["l", "commoneats-nf-h.mp4", 100, 2],
- "thumb": ["lv", "commoneats-nf-logo.mp4", 0],
+ "thumb": ["lv", "commoneats-logo-v4.mp4", 0, 0, 0, 0.1],
  "body": [
   "Common Days. Better Eats.",
   "We made the brand motion film for COMMON EATS, CJ Foodville's wellness light-meal brand, launched alongside the brand and space identity by XSXL. The circle-and-square logotype builds itself into the wordmark, and the identity's stepped graphic, the lift a good meal gives an ordinary day, carries the film from food to the people eating it. Rather than the usual health-food green, the film stays in the brand's orange and gives Power, Fresh, Light and Quick each a color of its own.",
