@@ -107,7 +107,7 @@ window.PROJECTS = [
  "agency": "XSXL",
  "year": "2026",
  "title": "COMMON EATS",
- "contrib": "Brand Motion, Brand Film",
+ "contrib": "Motion Identity, Brand Film",
  "credits": [],
  "heroSound": true,
  "hero": ["l", "commoneats-h.mp4", 100, 2],
